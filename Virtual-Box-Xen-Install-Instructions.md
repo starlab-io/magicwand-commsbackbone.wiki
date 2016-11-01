@@ -90,7 +90,7 @@ How to install a pvm using OS X and VirtualBox
 
 DONE
 
-`
+
 REFERENCE
 
 my /etc/xen/ubud1.conf   BEFORE INSTALL
@@ -121,8 +121,8 @@ my /etc/xen/ubud1.conf   AFTER INSTALL
 
 name = "ubud1"
 
-#kernel = "/var/lib/xen/images/ubuntu-netboot/trusty14LTS/vmlinuz"
-#ramdisk = "/var/lib/xen/images/ubuntu-netboot/trusty14LTS/initrd.gz"
+\#kernel = "/var/lib/xen/images/ubuntu-netboot/trusty14LTS/vmlinuz"
+\#ramdisk = "/var/lib/xen/images/ubuntu-netboot/trusty14LTS/initrd.gz"
 bootloader = "/usr/lib/xen-4.4/bin/pygrub"
 
 memory = 1024
