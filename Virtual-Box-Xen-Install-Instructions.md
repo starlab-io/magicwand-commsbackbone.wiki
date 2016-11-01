@@ -1,7 +1,5 @@
 How to install a pvm using OS X and VirtualBox
 
-
-
 1.      Create new Ubuntu Virtual Box
 
                 1. Go to Network Settings and select bridged adapter
