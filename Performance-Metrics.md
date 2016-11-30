@@ -2,7 +2,9 @@ Current (11-17-16) performance metrics based on multiple-write stress test. Plot
 [[images/performance_metrics/mark_ratios.png]]
 
 Plot displaying Rump spin-up times.  Spurious values due to test script hanging.
-[[images/performance_metrics/rump_start_times.png]]
+[[images/performance_metrics/rump_start_times.png]]<BR>
+
+Date: 11-28-16<BR>
 
 On the **performance_tests** branch, an effective single-thread mode has been accomplished by hard-wiring the code in **xenevent.c**.  This was done to emulate a main-thread-only version of the Rump Comms module and to approximate performance improvements.  Presently, the schedule yield calls are suppressed in the message dispatcher, and all requests are dispatched/processed in the main thread, thereby bypassing the queueing/dequeueing of work items and thread signaling.  As a processing convenience, a thread index is used as a dummy pass-through mechanism.<BR>
 
