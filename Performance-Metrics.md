@@ -26,9 +26,9 @@ The plots show the schedule-yield-switching version performs only slightly more 
 
 Date: 12-01-16<BR>
 
-On the **performance_tests** branch with yield-switching and full multi-threaded functionality, measurements were made of full RRTs that include processing time spent on the PVM side by the user-space TCP/IP application. Plots for tests are given below.  The plots follow the same pattern as those posted on **11-28/11-30**.  The visualization quality of the linear plot is blown by an outlier taking the maximum value of 192.66 msec, a good 4 orders of magnitude larger than the large grouping between 0.1 msecs and 0.04 msec.  (If this value were removed from the computations, the average would drop to 0.104 msec, thereby aligning it with results reported on **11-28/11-30**.) <BR>  
+On the **performance_tests** branch with yield-switching and full multi-threaded functionality, measurements were made of full RRTs that include processing time spent on the PVM side by the user-space TCP/IP application. Plots for tests are given below.  The plots follow the same pattern as those posted on **11-28/11-30**.  The visualization quality of the linear plot is blown by an outlier taking the maximum value of 192.66 msec, a good 4 orders of magnitude larger than the main RTT grouping between 0.1 msecs and 0.04 msec.  (If this value were removed from the computations, the average would drop to 0.104 msec, and align with averages reported on **11-28/11-30**.) <BR>  
 
-The visualization integrity of the log plot, however, is somewhat insensitive to such outliers, and shows a refined spread in the RTTs.  It can be seen in this plot there are but two values above the line marking 1 msec.  Below the line, there are only 10 RTTs popcorning off the main grouping spanning the RTT interval, [0.04,0.1]. <BR>
+The visualization integrity of the log plot, however, is somewhat insensitive to such outliers, and shows a refined spread in the RTTs.  It can be seen in this plot there are but two values above the line marking 1 msec.  Below the line, there are only 10 RTTs popcorning off the main grouping belonging to the RTT interval, [0.04,0.1]. <BR>
 
 [[images/performance_metrics/full_round_trip_multi_thread_linear.png]]<BR>
 [[images/performance_metrics/full_round_trip_multi_thread_log.png]]<BR>
