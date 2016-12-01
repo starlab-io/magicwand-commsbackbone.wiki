@@ -8,7 +8,18 @@ Date: 11-28-16<BR>
 
 On the **performance_tests** branch, an effective single-thread mode has been accomplished by hard-wiring the code in **xenevent.c**.  This was done to emulate a main-thread-only version of the Rump Comms module and to approximate performance improvements.  Presently, the schedule yield calls are suppressed in the message dispatcher, and all requests are dispatched/processed in the main thread, thereby bypassing the queueing/dequeueing of work items and thread signaling.  As a processing convenience, a thread index is used as a dummy pass-through mechanism.<BR>
 
-The plots below show round trip times (RTTs) between the PVM-side and the Rump-UK-side. A RTT measures the time elapsed between a request being sent to the Rump UK from the PVM and the reception of a response to the same request. The measurements isolate on the communications.  Accordingly, measurments are made in the character device driver on the PVM, and do not measure time the PVM user-space components spend processing.  The results show that the main-thread-only version has reduced RTTs by orders of magnitude.<BR>
+The plots below show round trip times (RTTs) between the PVM-side and the Rump-UK-side. A RTT measures the time elapsed between a request being sent to the Rump UK from the PVM and the reception of a response to the same request. The measurements isolate on the communications.  Accordingly, measurements are made in the character device driver on the PVM, and do not measure time the PVM user-space components spend processing.  The results show that the main-thread-only version has reduced RTTs by orders of magnitude.<BR>
 
 [[images/performance_metrics/rump_comms_round_trip_linear.png]]<BR>
 [[images/performance_metrics/rump_comms_round_trip_log.png]]
+
+Date: 11-30-16<BR>
+
+On the **performance_tests** branch, the full multi-threaded functionality has been restored to **xenevent.c** and the **xenevent** Rump application at large.  This was accomplished by inserting logic to select 1 of 2 yielding mechanisms, depending on the socket interface call.  Other than this workaround, this version is identical to the original multi-threaded version.<BR>
+
+The plots below follow the same pattern as the plots uploaded to this page on **11-28-16**, and show round trip times (RTTs) between the PVM-side and the Rump-UK-side. Again, a RTT measures the time elapsed between a request being sent to the Rump UK from the PVM and the reception of a response to the same request. And as before, the measurements isolate on the communications.  Accordingly, measurements are made in the character device driver on the PVM, and do not measure time the PVM user-space components spend processing.<BR>  
+
+The plots show the schedule-yield-switching version performs only slightly more slowly than the main-thread-only version.  Specifically, the multi-thread/main-thread ratios for the average and minimum statistics are **0.13:0.12** and **0.04:0.03**, respectively.  The plots also show that the readings are bit wilder in the multi-thread case, as the standard deviation ratio here is **0.73:0.46** and the ratio between maximum values is **19.46:5.99** (approximately 3).  Finally, taking a cursory look at the log plot of the multi-thread RTTs, it is evident there are only approximately 20 RTT points above the line marking the 1 millisecond threshold. Comparing this statistic to the number of trials, 1111, accounts for 1.8% of the RTTs.  Taking it a step further, it can be seen from the linear plot that all but 3 of the 1.8%  belong to the range, \[30,40\](ms).<BR>
+
+[[images/performance_metrics/multi_thread_comms_round_trip_linear.png]]<BR>
+[[images/performance_metrics/multi_thread_comms_round_trip_log.png]]
