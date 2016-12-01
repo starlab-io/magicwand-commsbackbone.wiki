@@ -22,4 +22,7 @@ The plots below follow the same pattern as the plots uploaded to this page on **
 The plots show the schedule-yield-switching version performs only slightly more slowly than the main-thread-only version.  Specifically, the multi-thread/main-thread ratios for the average and minimum statistics are **0.13:0.12** and **0.04:0.03**, respectively.  The plots also show that the readings are bit wilder in the multi-thread case, as the standard deviation ratio here is **0.73:0.46** and the ratio between maximum values is **19.46:5.99** (approximately 3).  Finally, taking a cursory look at the log plot of the multi-thread RTTs, it is evident there are only approximately 20 RTT points above the line marking the 1 millisecond threshold. Comparing this statistic to the number of trials, 1111, accounts for 1.8% of the RTTs.  Taking it a step further, it can be seen from the linear plot that all but 3 of the 1.8%  belong to the range, \[30,40\](ms).<BR>
 
 [[images/performance_metrics/multi_thread_comms_round_trip_linear.png]]<BR>
-[[images/performance_metrics/multi_thread_comms_round_trip_log.png]]
+[[images/performance_metrics/multi_thread_comms_round_trip_log.png]]<BR>
+
+[[images/performance_metrics/full_round_trip_multi_thread_linear.png]]<BR>
+[[images/performance_metrics/full_round_trip_multi_thread_log.png]]<BR>
