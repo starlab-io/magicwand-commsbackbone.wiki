@@ -32,3 +32,15 @@ The visualization integrity of the log plot, however, is somewhat insensitive to
 
 [[images/performance_metrics/full_round_trip_multi_thread_linear.png]]<BR>
 [[images/performance_metrics/full_round_trip_multi_thread_log.png]]<BR>
+
+
+Date: 3-02-17<BR>
+
+The following graph shows the average time required to serve web pages of varying sizes from 1byte to 1MB.
+
+Each point on the graph represents the average time taken for a web page of size x to be served.  The top line in red represents the time to serve webpages over the INS while the bottom line shows the time taken to serve the same amount of data over the TCP/IP stack.
+
+On the INS we are currently seeing a slowdown of 59ms + 1.23ms per 1kb over the INS.  We are currently implementing multiple solutions to speed up the INS.
+
+
+[[images/performance_metrics/raw_tcp_ip_vs_tcp_ip_over_INS.png]]<BR>
