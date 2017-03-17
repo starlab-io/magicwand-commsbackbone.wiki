@@ -44,3 +44,8 @@ On the INS we are currently seeing a slowdown of 59ms + 1.23ms per 1kb over the 
 
 
 [[images/performance_metrics/raw_tcp_ip_vs_tcp_ip_over_INS.png]]<BR>
+
+
+Tese are the same metrics, but over our local network
+
+[[images/performance_metrics/raw_tcp_ip_vs_tcp_ip_over_INS.network.png]]<BR>
