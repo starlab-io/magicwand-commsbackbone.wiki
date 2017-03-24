@@ -1,6 +1,6 @@
 Install Ubuntu 16.04 using default settings.
 
-Install xen:
+Install xen
     $ sudo apt-get install xen-hypervisor-4.6-amd64
 
 restart
