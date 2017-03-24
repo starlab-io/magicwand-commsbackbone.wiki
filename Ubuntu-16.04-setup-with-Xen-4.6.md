@@ -27,3 +27,9 @@ Setup networking:
     iface xenbr0 inet dhcp
         bridge_ports <interface>
 
+run script <insert script>
+
+
+on pvm run:
+    $ sudo apt-get install xen-utils make gcc zlib1g-dev libxen-dev
+               
