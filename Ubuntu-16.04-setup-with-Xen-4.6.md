@@ -14,6 +14,9 @@ Setup networking:
     stop network manager from starting on boot:
         $ echo "manual" | sudo tee /etc/init/network-manager.override
 
+    make sure bridge utils is installed
+        $sudo apt-get install bridge-utils
+
 /etc/network/interfaces:
 
     auto lo <interface> xenbr0
