@@ -12,6 +12,15 @@ Setup networking:
         $ sudo service network-manager stop
 
     stop network manager from starting on boot:
-        $ echo "manual" | tee /etc
+        $ echo "manual" | sudo tee /etc/init/network-manager.override
 
-    /etc/network/interfaces
+/etc/network/interfaces:
+
+auto lo <interface> xenbr0
+iface lo inet loopback
+
+iface <interface> inet manual
+
+iface xenbr0 inet dhcp
+    bridge_ports <interface>
+
