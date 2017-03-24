@@ -16,11 +16,11 @@ Setup networking:
 
 /etc/network/interfaces:
 
-auto lo <interface> xenbr0
-iface lo inet loopback
-
-iface <interface> inet manual
-
-iface xenbr0 inet dhcp
-    bridge_ports <interface>
+    auto lo <interface> xenbr0
+    iface lo inet loopback
+    
+    iface <interface> inet manual
+    
+    iface xenbr0 inet dhcp
+        bridge_ports <interface>
 
