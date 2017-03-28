@@ -41,4 +41,4 @@ The following graph shows the average time required to serve web pages of varyin
 Each point on the graph represents the average time taken for a web page of size x to be served.  The top line in red represents the time to serve webpages over the INS while the bottom line shows the time taken to serve the same amount of data over the TCP/IP stack.
 
 
-[[images/performance_metrics/rump_performance_fix.png]]<BR>
+[[images/performance_metrics/raw_tcp_ip_vs_tcp_ip_over_INS.png]]<BR>
