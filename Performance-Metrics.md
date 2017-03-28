@@ -40,12 +40,5 @@ The following graph shows the average time required to serve web pages of varyin
 
 Each point on the graph represents the average time taken for a web page of size x to be served.  The top line in red represents the time to serve webpages over the INS while the bottom line shows the time taken to serve the same amount of data over the TCP/IP stack.
 
-On the INS we are currently seeing a slowdown of 59ms + 1.23ms per 1kb over the INS.  We are currently implementing multiple solutions to speed up the INS.
 
-
-[[images/performance_metrics/raw_tcp_ip_vs_tcp_ip_over_INS.png]]<BR>
-
-
-Tese are the same metrics, but over our local network
-
-[[images/performance_metrics/raw_tcp_ip_vs_tcp_ip_over_INS.network.png]]<BR>
+[[images/performance_metrics/rump_performance_fix.png]]<BR>
