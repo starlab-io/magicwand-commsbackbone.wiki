@@ -42,3 +42,11 @@ Each point on the graph represents the average time taken for a web page of size
 
 
 [[images/performance_metrics/raw_tcp_ip_vs_tcp_ip_over_INS.png]]<BR>
+
+Date: 8-15-17<BR>
+
+Results of the apache_bench, comparing PVM and HVM performance.
+
+Test was conducted over the network, through the INS.
+
+[[images/performance_metrics/pvm_vs_hvm.png]]<BR>
