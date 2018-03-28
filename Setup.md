@@ -70,3 +70,7 @@ Listen 0.0.0.0:80
 
 ####For apache over wordpress#####
 DONT FORGET TO SET HOSTNAME USING WORDPRESS ADMIN UI
+
+##Good wordpress install tutorials#####
+https://www.digitalocean.com/community/tutorials/how-to-install-wordpress-with-lamp-on-ubuntu-16-04
+https://www.digitalocean.com/community/tutorials/how-to-install-linux-apache-mysql-php-lamp-stack-on-ubuntu-16-04
