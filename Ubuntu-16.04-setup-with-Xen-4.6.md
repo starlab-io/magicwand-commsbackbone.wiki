@@ -1,5 +1,5 @@
 ### System setup
-    - BIOS in Legacy
+    - BIOS in Legacy mode
 
 ### Install Ubuntu 16.04 desktop version
     - choose LVM disk layout
@@ -30,7 +30,8 @@
     iface xenbr0 inet dhcp
         bridge_ports <interface>
 
-
+    # reboot system so new network settings take effect
+    $ sudo shutdown -r now
 
 run script <insert script>
 
