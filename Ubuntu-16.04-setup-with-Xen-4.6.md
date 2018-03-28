@@ -1,31 +1,32 @@
-Install Ubuntu 16.04 using default settings.
+### System setup
+    - BIOS in Legacy
 
-Install xen:
+### Install Ubuntu 16.04 desktop version
+    - choose LVM disk layout
+    - encrypt home directory 
 
+### Install Xen
     $ sudo apt-get install xen-hypervisor-4.6-amd64
+    $ sudo shutdown -r now   # reboot system off Xen kernel (this will be the default kernel)
 
-Restart
-
-Setup networking:
+### Setup networking (systemd method)
     
-    disable network manager:
-        $ sudo service network-manager stop
+    # stop and disable Network Manager
+    $ sudo systemctl stop network-manager
+    $ sudo systemctl disable network-manager
 
-    stop network manager from starting on boot:
-        $ echo "manual" | sudo tee /etc/init/network-manager.override
+    # install bridge-utils software
+    $ sudo apt-get install bridge-utils
 
-    make sure bridge utils is installed
-        $sudo apt-get install bridge-utils
+    # setup /etc/network/interfaces file (where <interface> is your wired network interface)
 
-/etc/network/interfaces:
-
-    auto lo <interface> xenbr0
-    iface lo inet loopback
+    `auto lo <interface> xenbr0`
+    `iface lo inet loopback`
     
-    iface <interface> inet manual
+    `iface <interface> inet manual`
     
-    iface xenbr0 inet dhcp
-        bridge_ports <interface>
+    `iface xenbr0 inet dhcp`
+        `bridge_ports <interface>`
 
 run script <insert script>
 
