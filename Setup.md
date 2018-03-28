@@ -2,17 +2,56 @@ Environment variables -> .bashrc
 
 #******* MAGICWAND ENVIRONMENT VARIABLES *********
 
-export RUMP_IP='10.30.30.138'
+export RUMP_IP='10.30.30.138'  <--- assigns ip address of INS
 export PVM_IP='10.30.30.34'
-export _GW='10.30.30.254'
+export _GW='10.30.30.254'      <--- gatway address (needed by startup script for INS)
 
 #set project root
 export MWROOT='/home/alex/magicwand-commsbackbone'
 export INS_DIR=$MWROOT'/ins/ins-rump/apps/ins-app'
 export PVM_USER='alex'
 export PVM_USER_KEY='/home/alex/.ssh/id_rsa'
-export XD3_INS_RUN_FILE=$INS_DIR'/ins-rump.run'
+export XD3_INS_RUN_FILE=$INS_DIR'/ins-rump.run'  <--- Not 100% sure we use this one
 
 cd $MWROOT/ins/ins-rump/
 source $MWROOT/ins/ins-rump/RUMP_ENV.sh 2>&1 > /dev/null
 cd - 2>&1 > /dev/null
+
+
+Startup script for ins: $INS_DIR/run.sh
+
+Utility scripts: set up makefiles, xenstore etc:  $MWROOT/util
+
+Basic Setup
+1) run mw_prep in util directory
+
+) run mw_setkeys in util directory 
+   this sets up the /mw key root in the xenstore
+
+) copy source code to PVM 
+    mw_copy_to_pvm
+
+) build rumprun
+    source RUMP_ENV.sh
+    run dbgbuildrump or dbgrebuildrump
+
+) build INS
+    run make in $INS_DIR
+
+) build mwcomms driver on PVM
+    ~/protvm/kernel/mwcomms
+
+) build shim
+    ~/protvm/user/wrapper
+
+)Add ld preload directive to /etc/apache2/envvars
+    export LD_PRELOAD=/home/alex/protvm/user/wrapper/tcp_ip_wrapper.so
+
+)load driver
+   insmod mwcomms.ko
+
+) start the ins
+    $INS_DIR/run.sh
+
+)start apache
+   sudo apache2ctl start
