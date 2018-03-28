@@ -7,10 +7,11 @@
 
 ### Install Xen
     $ sudo apt-get install xen-hypervisor-4.6-amd64
-    $ sudo shutdown -r now   # reboot system off Xen kernel (this will be the default kernel)
+
+    # reboot system off Xen kernel (this kernel will be the default in grub)
+    $ sudo shutdown -r now
 
 ### Setup networking (systemd method)
-    
     # stop and disable Network Manager
     $ sudo systemctl stop network-manager
     $ sudo systemctl disable network-manager
@@ -18,15 +19,18 @@
     # install bridge-utils software
     $ sudo apt-get install bridge-utils
 
-    # setup /etc/network/interfaces file (where <interface> is your wired network interface)
+    # setup /etc/network/interfaces file,
+    # where <interface> is your wired network interface
 
-    `auto lo <interface> xenbr0`
-    `iface lo inet loopback`
+    auto lo <interface> xenbr0
+    iface lo inet loopback
     
-    `iface <interface> inet manual`
+    iface <interface> inet manual
     
-    `iface xenbr0 inet dhcp`
-        `bridge_ports <interface>`
+    iface xenbr0 inet dhcp
+        bridge_ports <interface>
+
+
 
 run script <insert script>
 
