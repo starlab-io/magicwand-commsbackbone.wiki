@@ -23,16 +23,20 @@ Startup script for ins: $INS_DIR/run.sh
 Utility scripts: set up makefiles, xenstore etc:  $MWROOT/util
 
 Basic Setup
-1) run mw_prep in util directory
+1) run mw_prep in util directory  <-- copies contents of Makefile.template into Makefile for each project directory
 
 ) run mw_setkeys in util directory 
    this sets up the /mw key root in the xenstore
 
 ) copy source code to PVM 
     mw_copy_to_pvm
+    You will need to have your public key shared with the PVM for this script to work correctly
+    You will need to have PVM_USER set as well
 
 ) build rumprun
     source RUMP_ENV.sh
+    RUMP_ENV.sh is located at 
+        $MWROOT/ins/ins-rump
     run dbgbuildrump or dbgrebuildrump
 
 ) build INS
