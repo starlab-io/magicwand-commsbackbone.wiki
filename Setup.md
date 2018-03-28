@@ -47,6 +47,17 @@ Basic Setup
 )Add ld preload directive to /etc/apache2/envvars
     export LD_PRELOAD=/home/alex/protvm/user/wrapper/tcp_ip_wrapper.so
 
+)Disable ipv6 in /etc/apache2/ports.conf
+Listen 0.0.0.0:80
+
+<IfModule ssl_module>
+        Listen 0.0.0.0:443
+</IfModule>
+
+<IfModule mod_gnutls.c>
+        Listen 0.0.0.0:443
+</IfModule>
+
 )load driver
    insmod mwcomms.ko
 
@@ -55,3 +66,7 @@ Basic Setup
 
 )start apache
    sudo apache2ctl start
+
+
+####For apache over wordpress#####
+DONT FORGET TO SET HOSTNAME USING WORDPRESS ADMIN UI
