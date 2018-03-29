@@ -3,10 +3,11 @@
     - enable VT-d
 
 ### Install Ubuntu 16.04 desktop version
-    - choose LVM disk layout ???
-    - encrypt disk ???
+    - choose LVM disk layout
+    - encrypt disk /home directory
 
 ### Install latest Linux 4.4.0 kernel
+    # XD3 driver has a dependency on the Linux 4.4 kernel
     $ sudo apt-cache search 'linux-image-4.4.0-([1-9]*)-generic'
     $ sudo apt-get install <latest_kernel>
     $ sudo shutdown -r now
@@ -18,7 +19,7 @@
     $ sudo apt-get install linux-headers-$(uname -r)
 
 ### Install Xen
-    $ sudo apt-get install xen-hypervisor-4.6-amd64 xen-utils libxen-dev
+    $ sudo apt-get install xen-hypervisor-4.6-amd64 libxen-dev
 
     # reboot system off Xen kernel (this kernel will be the default in grub)
     $ sudo shutdown -r now
