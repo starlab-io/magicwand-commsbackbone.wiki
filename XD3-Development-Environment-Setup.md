@@ -51,7 +51,7 @@
     $ cd magicwand-commsbackbone
     $ pwd   # this directory is MWROOT
     $ whoami   # this is the PVM_USER
-    $ ip addr show xenbr0   # this is the PVM_IP
+    $ ip addr show xenbr0 | grep 'inet '   # this is the PVM_IP
     $ ip route | grep default   # this is the _GW
 
     # add the following environment variables to $HOME/.bashrc
