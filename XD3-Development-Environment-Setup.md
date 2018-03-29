@@ -7,7 +7,7 @@
     - encrypt disk
 
 ### Install additional software
-    $ sudo apt-get install openssh-server git
+    $ sudo apt-get install openssh-server git xen-utils make gcc zlib1g-dev libxen-dev
 
 ### Install Xen
     $ sudo apt-get install xen-hypervisor-4.6-amd64
@@ -39,9 +39,6 @@
 
     # verify network
     $ brctl show
-
-on pvm run: ??? where does this step go ???
-    $ sudo apt-get install xen-utils make gcc zlib1g-dev libxen-dev
 
 ### Setup environment
     # create SSH key if needed (add to github)
