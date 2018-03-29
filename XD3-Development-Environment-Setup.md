@@ -46,4 +46,49 @@ run script <insert script>
 
 on pvm run:
     $ sudo apt-get install xen-utils make gcc zlib1g-dev libxen-dev
+
+
+Environment variables -> .bashrc
+
+#******* MAGICWAND ENVIRONMENT VARIABLES *********
+
+export RUMP_IP='10.30.30.138' <--- assigns ip address of INS export PVM_IP='10.30.30.34' export _GW='10.30.30.254' <--- gatway address (needed by startup script for INS)
+
+#set project root export MWROOT='/home/alex/magicwand-commsbackbone' export INS_DIR=$MWROOT'/ins/ins-rump/apps/ins-app' export PVM_USER='alex' export PVM_USER_KEY='/home/alex/.ssh/id_rsa' export XD3_INS_RUN_FILE=$INS_DIR'/ins-rump.run' <--- Not 100% sure we use this one
+
+cd $MWROOT/ins/ins-rump/ source $MWROOT/ins/ins-rump/RUMP_ENV.sh 2>&1 > /dev/null cd - 2>&1 > /dev/null
+
+Startup script for ins: $INS_DIR/run.sh
+
+Utility scripts: set up makefiles, xenstore etc: $MWROOT/util
+
+Basic Setup
+
+run mw_prep in util directory <-- copies contents of Makefile.template into Makefile for each project directory
+) run mw_setkeys in util directory this sets up the /mw key root in the xenstore
+
+) copy source code to PVM mw_copy_to_pvm You will need to have your public key shared with the PVM for this script to work correctly You will need to have PVM_USER set as well
+
+) build rumprun source RUMP_ENV.sh RUMP_ENV.sh is located at $MWROOT/ins/ins-rump run dbgbuildrump or dbgrebuildrump
+
+) build INS run make in $INS_DIR
+
+) build mwcomms driver on PVM ~/protvm/kernel/mwcomms
+
+) build shim ~/protvm/user/wrapper
+
+)Add ld preload directive to /etc/apache2/envvars export LD_PRELOAD=/home/alex/protvm/user/wrapper/tcp_ip_wrapper.so
+
+)Disable ipv6 in /etc/apache2/ports.conf Listen 0.0.0.0:80
+
+Listen 0.0.0.0:443 Listen 0.0.0.0:443
+)load driver insmod mwcomms.ko
+
+) start the ins $INS_DIR/run.sh
+
+)start apache sudo apache2ctl start
+
+####For apache over wordpress##### DONT FORGET TO SET HOSTNAME USING WORDPRESS ADMIN UI
+
+##Good wordpress install tutorials##### https://www.digitalocean.com/community/tutorials/how-to-install-wordpress-with-lamp-on-ubuntu-16-04 https://www.digitalocean.com/community/tutorials/how-to-install-linux-apache-mysql-php-lamp-stack-on-ubuntu-16-04
                
