@@ -14,11 +14,11 @@
     # May have to hit "Esc" during boot to manually select Linux 4.4.0 kernel
 
 ### Install additional software and kernel headers
-    $ sudo apt-get install openssh-server git xen-utils make gcc zlib1g-dev libxen-dev apache2 w3m
+    $ sudo apt-get install openssh-server git make gcc zlib1g-dev apache2 w3m
     $ sudo apt-get install linux-headers-$(uname -r)
 
 ### Install Xen
-    $ sudo apt-get install xen-hypervisor-4.6-amd64
+    $ sudo apt-get install xen-hypervisor-4.6-amd64 xen-utils libxen-dev
 
     # reboot system off Xen kernel (this kernel will be the default in grub)
     $ sudo shutdown -r now
