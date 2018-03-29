@@ -11,6 +11,9 @@
     # reboot system off Xen kernel (this kernel will be the default in grub)
     $ sudo shutdown -r now
 
+    # verify the installation suceeded
+    $ sudo xl list
+
 ### Setup networking (systemd method)
     # stop and disable Network Manager
     $ sudo systemctl stop network-manager
