@@ -3,11 +3,19 @@
     - enable VT-d
 
 ### Install Ubuntu 16.04 desktop version
-    - choose LVM disk layout
-    - encrypt disk
+    - choose LVM disk layout ???
+    - encrypt disk ???
 
-### Install additional software
+### Install latest Linux 4.4.0 kernel
+    $ sudo apt-cache search 'linux-image-4.4.0-([1-9]*)-generic'
+    $ sudo apt-get install <latest_kernel>
+    $ sudo shutdown -r now
+
+    # May have to hit "Esc" during boot to manually select Linux 4.4.0 kernel
+
+### Install additional software and kernel headers
     $ sudo apt-get install openssh-server git xen-utils make gcc zlib1g-dev libxen-dev apache2 w3m
+    $ sudo apt-get install linux-headers-$(uname -r)
 
 ### Install Xen
     $ sudo apt-get install xen-hypervisor-4.6-amd64
