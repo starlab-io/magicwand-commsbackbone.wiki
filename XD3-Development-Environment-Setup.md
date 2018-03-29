@@ -48,21 +48,21 @@ on pvm run: ??? where does this step go ???
     $ ssh-keygen
 
     # choose a directory for the project and clone the git repository
-    $ cd <project_directory>
+    $ mkdir -p /home/gregp/Projects/GIT
+    $ cd /home/gregp/Projects/GIT
     $ git clone git@github.com:twosixlabs/magicwand-commsbackbone.git
+    $ cd magicwand-commsbackbone
+    $ pwd   # this directory is MWROOT
+    $ whoami   # this is the PVM_USER
 
-    # initialize and export environment variables
-    $ vi ~/.bashrc
-
-    # add the following environment variables
-    export RUMP_IP='10.30.30.138'   # assigns ip address of INS
-    export PVM_IP='10.30.30.34'
-    export _GW='10.30.30.254'    # gateway address (needed by startup script for INS)
-    export MWROOT='/home/alex/magicwand-commsbackbone'
+    # add the following environment variables to $HOME/.bashrc
+    export MWROOT='/home/gregp/Projects/GIT/magicwand-commsbackbone'
+    export PVM_USER='gregp'
+    export PVM_USER_KEY='/home/gregp/.ssh/id_rsa'
     export INS_DIR=$MWROOT'/ins/ins-rump/apps/ins-app'
-    export PVM_USER='alex'
-    export PVM_USER_KEY='/home/alex/.ssh/id_rsa'
-    export XD3_INS_RUN_FILE=$INS_DIR'/ins-rump.run'   # Not 100% sure we use this one
+    export RUMP_IP='192.168.1.100'   # IP address of INS
+    export PVM_IP='192.168.1.101'    # IP address of PVM
+    export _GW='192.168.1.1'         # IP address of gateway
 
     # logout and log back in
 
