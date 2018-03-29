@@ -78,12 +78,12 @@
     $ ssh-copy-id $PVM_USER@$PVM_IP
     $ ./mw_copy_to_pvm
 
-    # build rumprun
+    # build rumprun (using shell defined function)
     $ cd $MWROOT/ins/ins-rump
     $ source RUMP_ENV.sh
-    $ ./dbgbuildrump   # build from scratch ???
+    $ dbgbuildrump   # build from scratch ???
     or
-    $ ./dbgrebuildrump   # re-build ???
+    $ dbgrebuildrump   # re-build ???
 
     # build INS
     $ cd $INS_DIR
