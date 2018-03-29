@@ -3,7 +3,7 @@
 
 ### Install Ubuntu 16.04 desktop version
     - choose LVM disk layout
-    - encrypt home directory 
+    - encrypt disk ? 
 
 ### Install Xen
     $ sudo apt-get install xen-hypervisor-4.6-amd64
