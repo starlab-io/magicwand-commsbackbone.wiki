@@ -90,10 +90,12 @@
     $ make
 
     # build mwcomms driver on PVM
-    $ ~/protvm/kernel/mwcomms
+    $ cd ~/protvm/kernel/mwcomms
+    $ make
 
     # build shim
-    $ ~/protvm/user/wrapper
+    $ cd ~/protvm/user/wrapper
+    $ make
 
     # add ld preload directive to /etc/apache2/envvars
     export LD_PRELOAD=/home/gregp/protvm/user/wrapper/tcp_ip_wrapper.so   # where does this come from ???
