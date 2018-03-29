@@ -36,6 +36,11 @@
     # reboot system so new network settings take effect
     $ sudo shutdown -r now
 
+    # verify network
+    $ brctl show
+
+### continue setup ???
+
 run script <insert script>
 
 
