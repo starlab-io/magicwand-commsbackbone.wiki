@@ -3,7 +3,10 @@
 
 ### Install Ubuntu 16.04 desktop version
     - choose LVM disk layout
-    - encrypt disk ? 
+    - encrypt disk ?
+
+### Install additional software
+    $ sudo apt-get install openssh-server git
 
 ### Install Xen
     $ sudo apt-get install xen-hypervisor-4.6-amd64
@@ -18,9 +21,6 @@
     # stop and disable Network Manager (systemd method)
     $ sudo systemctl stop network-manager
     $ sudo systemctl disable network-manager
-
-    # install bridge-utils software
-    $ sudo apt-get install bridge-utils
 
     # setup /etc/network/interfaces file,
     # where <interface> is your wired network interface
@@ -39,16 +39,16 @@
     # verify network
     $ brctl show
 
-### continue setup ???
-
-run script <insert script>
-
-on pvm run:
+on pvm run: ??? where does this step go ???
     $ sudo apt-get install xen-utils make gcc zlib1g-dev libxen-dev
 
 ### Setup environment
-    # create SSH key if needed
+    # create SSH key if needed (add to github)
     $ ssh-keygen
+
+    # choose a directory for the project and clone the git repository
+    $ cd <project_directory>
+    $ git clone git@github.com:twosixlabs/magicwand-commsbackbone.git
 
     # initialize and export environment variables
     $ vi ~/.bashrc
