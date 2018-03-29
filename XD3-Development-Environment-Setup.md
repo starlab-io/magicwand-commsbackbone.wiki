@@ -63,6 +63,8 @@ on pvm run:
     export PVM_USER_KEY='/home/alex/.ssh/id_rsa'
     export XD3_INS_RUN_FILE=$INS_DIR'/ins-rump.run'   # Not 100% sure we use this one
 
+    # logout and log back in
+
 ### Setup Rump
     $ cd $MWROOT/ins/ins-rump
     $ source $MWROOT/ins/ins-rump/RUMP_ENV.sh
