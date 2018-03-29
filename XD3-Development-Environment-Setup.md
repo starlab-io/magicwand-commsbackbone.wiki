@@ -43,24 +43,35 @@
 
 run script <insert script>
 
-
 on pvm run:
     $ sudo apt-get install xen-utils make gcc zlib1g-dev libxen-dev
 
+### Setup environment
+    # create SSH key if needed
+    $ ssh-keygen
 
-Environment variables -> .bashrc
+    # initialize and export environment variables
+    $ vi ~/.bashrc
 
-#******* MAGICWAND ENVIRONMENT VARIABLES *********
+    # add the following environment variables
+    export RUMP_IP='10.30.30.138'   # assigns ip address of INS
+    export PVM_IP='10.30.30.34'
+    export _GW='10.30.30.254'    # gateway address (needed by startup script for INS)
+    export MWROOT='/home/alex/magicwand-commsbackbone'
+    export INS_DIR=$MWROOT'/ins/ins-rump/apps/ins-app'
+    export PVM_USER='alex'
+    export PVM_USER_KEY='/home/alex/.ssh/id_rsa'
+    export XD3_INS_RUN_FILE=$INS_DIR'/ins-rump.run'   # Not 100% sure we use this one
 
-export RUMP_IP='10.30.30.138' <--- assigns ip address of INS export PVM_IP='10.30.30.34' export _GW='10.30.30.254' <--- gatway address (needed by startup script for INS)
+### Setup Rump
+    $ cd $MWROOT/ins/ins-rump
+    $ source $MWROOT/ins/ins-rump/RUMP_ENV.sh
 
-#set project root export MWROOT='/home/alex/magicwand-commsbackbone' export INS_DIR=$MWROOT'/ins/ins-rump/apps/ins-app' export PVM_USER='alex' export PVM_USER_KEY='/home/alex/.ssh/id_rsa' export XD3_INS_RUN_FILE=$INS_DIR'/ins-rump.run' <--- Not 100% sure we use this one
+### Startup INS (Isolated Network Stack)
+    $ $INS_DIR/run.sh
 
-cd $MWROOT/ins/ins-rump/ source $MWROOT/ins/ins-rump/RUMP_ENV.sh 2>&1 > /dev/null cd - 2>&1 > /dev/null
-
-Startup script for ins: $INS_DIR/run.sh
-
-Utility scripts: set up makefiles, xenstore etc: $MWROOT/util
+### Setup makesfiles and XenStore
+    $ $MWROOT/util
 
 Basic Setup
 
