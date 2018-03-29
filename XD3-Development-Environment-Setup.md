@@ -74,7 +74,8 @@
     # set up the /mw key root in the XenStore
     $ ./mw_setkeys
 
-    # copy source code to PVM (need to have PVM_USER public key share with PVM ???)
+    # copy source code to PVM
+    $ ssh-copy-id $PVM_USER@$PVM_IP
     $ ./mw_copy_to_pvm
 
     # build rumprun
