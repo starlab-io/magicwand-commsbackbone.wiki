@@ -66,17 +66,7 @@ on pvm run: ??? where does this step go ???
 
     # logout and log back in
 
-### Setup Rump
-    $ cd $MWROOT/ins/ins-rump
-    $ source $MWROOT/ins/ins-rump/RUMP_ENV.sh
-
-### Startup INS (Isolated Network Stack)
-    $ $INS_DIR/run.sh
-
-### Setup makesfiles and XenStore
-    $ $MWROOT/util
-
-### Basic Setup
+### Setup Rump, INS and PVM
     $ cd $MWROOT/util
 
     # copy contents of Makefile.template into Makefile for each project directory
