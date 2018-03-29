@@ -7,7 +7,7 @@
     - encrypt disk
 
 ### Install additional software
-    $ sudo apt-get install openssh-server git xen-utils make gcc zlib1g-dev libxen-dev apache2
+    $ sudo apt-get install openssh-server git xen-utils make gcc zlib1g-dev libxen-dev apache2 w3m
 
 ### Install Xen
     $ sudo apt-get install xen-hypervisor-4.6-amd64
