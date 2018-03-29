@@ -1,9 +1,10 @@
 ### System setup
     - BIOS in Legacy mode
+    - enable VT-d
 
 ### Install Ubuntu 16.04 desktop version
     - choose LVM disk layout
-    - encrypt disk ?
+    - encrypt disk
 
 ### Install additional software
     $ sudo apt-get install openssh-server git
