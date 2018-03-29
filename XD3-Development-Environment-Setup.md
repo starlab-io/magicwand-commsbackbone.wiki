@@ -14,8 +14,8 @@
     # verify the installation suceeded
     $ sudo xl list
 
-### Setup networking (systemd method)
-    # stop and disable Network Manager
+### Setup bridged networking
+    # stop and disable Network Manager (systemd method)
     $ sudo systemctl stop network-manager
     $ sudo systemctl disable network-manager
 
