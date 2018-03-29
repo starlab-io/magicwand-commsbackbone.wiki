@@ -98,7 +98,7 @@
     $ make
 
     # add ld preload directive to /etc/apache2/envvars
-    export LD_PRELOAD=/home/gregp/protvm/user/wrapper/tcp_ip_wrapper.so   # where does this come from ???
+    export LD_PRELOAD=/home/gregp/protvm/user/wrapper/tcp_ip_wrapper.so
 
     # disable ipv6 in /etc/apache2/ports.conf
     Listen 0.0.0.0:80
