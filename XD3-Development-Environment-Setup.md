@@ -76,33 +76,54 @@ on pvm run: ??? where does this step go ???
 ### Setup makesfiles and XenStore
     $ $MWROOT/util
 
-Basic Setup
+### Basic Setup
+    $ cd $MWROOT/util
 
-run mw_prep in util directory <-- copies contents of Makefile.template into Makefile for each project directory
-) run mw_setkeys in util directory this sets up the /mw key root in the xenstore
+    # copy contents of Makefile.template into Makefile for each project directory
+    $ ./mw_prep
 
-) copy source code to PVM mw_copy_to_pvm You will need to have your public key shared with the PVM for this script to work correctly You will need to have PVM_USER set as well
+    # set up the /mw key root in the XenStore
+    $ ./mw_setkeys
 
-) build rumprun source RUMP_ENV.sh RUMP_ENV.sh is located at $MWROOT/ins/ins-rump run dbgbuildrump or dbgrebuildrump
+    # copy source code to PVM (need to have PVM_USER public key share with PVM ???)
+    $ ./mw_copy_to_pvm
 
-) build INS run make in $INS_DIR
+    # build rumprun
+    $ cd $MWROOT/ins/ins-rump
+    $ source RUMP_ENV.sh
+    $ ./dbgbuildrump   # build from scratch ???
+    or
+    $ ./dbgrebuildrump   # re-build ???
 
-) build mwcomms driver on PVM ~/protvm/kernel/mwcomms
+    # build INS
+    $ cd $INS_DIR
+    $ make
 
-) build shim ~/protvm/user/wrapper
+    # build mwcomms driver on PVM
+    $ ~/protvm/kernel/mwcomms
 
-)Add ld preload directive to /etc/apache2/envvars export LD_PRELOAD=/home/alex/protvm/user/wrapper/tcp_ip_wrapper.so
+    # build shim
+    $ ~/protvm/user/wrapper
 
-)Disable ipv6 in /etc/apache2/ports.conf Listen 0.0.0.0:80
+    # add ld preload directive to /etc/apache2/envvars
+    export LD_PRELOAD=/home/gregp/protvm/user/wrapper/tcp_ip_wrapper.so   # where does this come from ???
 
-Listen 0.0.0.0:443 Listen 0.0.0.0:443
-)load driver insmod mwcomms.ko
+    # disable ipv6 in /etc/apache2/ports.conf
+    Listen 0.0.0.0:80
+    Listen 0.0.0.0:443
+    Listen 0.0.0.0:443
 
-) start the ins $INS_DIR/run.sh
+    # load driver
+    $ insmod mwcomms.ko
 
-)start apache sudo apache2ctl start
+    # start the INS
+    $ $INS_DIR/run.sh
 
-####For apache over wordpress##### DONT FORGET TO SET HOSTNAME USING WORDPRESS ADMIN UI
+    # start apache
+    $ sudo apache2ctl start
 
-##Good wordpress install tutorials##### https://www.digitalocean.com/community/tutorials/how-to-install-wordpress-with-lamp-on-ubuntu-16-04 https://www.digitalocean.com/community/tutorials/how-to-install-linux-apache-mysql-php-lamp-stack-on-ubuntu-16-04
-               
+    # NOTE: for Apache over Wordpress set HOSTNAME using Wordpress admin UI
+
+    # good wordpress install tutorials at:
+    # https://www.digitalocean.com/community/tutorials/how-to-install-wordpress-with-lamp-on-ubuntu-16-04 
+    # https://www.digitalocean.com/community/tutorials/how-to-install-linux-apache-mysql-php-lamp-stack-on-ubuntu-16-04
