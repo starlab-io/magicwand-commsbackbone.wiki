@@ -81,9 +81,9 @@
     # build rumprun (using shell defined function)
     $ cd $MWROOT/ins/ins-rump
     $ source RUMP_ENV.sh
-    $ dbgbuildrump   # build from scratch ???
-    or
-    $ dbgrebuildrump   # re-build ???
+    # both 'dbgbuildrump' and 'dbgrebuildrump' are available
+    # 'dbgrebuildrump' attempts to cleanup previous builds
+    $ dbgrebuildrump
 
     # build INS
     $ cd $INS_DIR
