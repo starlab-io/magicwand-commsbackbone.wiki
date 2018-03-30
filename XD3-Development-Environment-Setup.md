@@ -39,7 +39,7 @@
     # verify the installation suceeded
     $ sudo xl list
 
-### Setup bridged networking
+### Setup bridged networking on Dom0
     # stop and disable Network Manager (systemd method)
     $ sudo systemctl stop network-manager
     $ sudo systemctl disable network-manager
@@ -61,7 +61,7 @@
     # verify network
     $ brctl show
 
-### Setup software
+### Setup XD3 software on Dom0
     # create SSH key if needed (add to github)
     $ ssh-keygen
 
@@ -72,7 +72,7 @@
     $ cd magicwand-commsbackbone
     $ pwd   # this directory is MWROOT
 
-### Setup Protected VM (PVM)
+### Create and boot protected VM (PVM)
     # NOTE: this uses the --lvm option and requires VG "ubuntu-vg",
     # the --dir option can be used for non VG configurations.
 
@@ -92,13 +92,17 @@
     # boot the PVM guest
     $ sudo xl create /etc/xen/xd3-pvm.cfg
 
+    # obtain the PVM guest console
+    $ sudo xl console xd3-pvm   # login as user "root" with password "root"
 
+        # obtain the PVM guest IP address and gateway
+        $ ip addr show eth0 | grep 'inet '   # this is the PVM_IP
+        $ ip route | grep default            # this is the _GW
 
+        # drop the PVM guest console
+        $ Ctrl-]
 
-    $ whoami   # this is the PVM_USER
-    $ ip addr show xenbr0 | grep 'inet '   # this is the PVM_IP
-    $ ip route | grep default   # this is the _GW
-
+### Setup environment on Dom0
     # add the following environment variables to $HOME/.bashrc
     export MWROOT='/home/gregp/Projects/GIT/magicwand-commsbackbone'
     export PVM_USER='gregp'
@@ -108,9 +112,9 @@
     export PVM_IP='192.168.1.101'    # IP address of PVM
     export _GW='192.168.1.1'         # IP address of gateway
 
-    # logout and log back in
+    # logout and log back in ???
 
-### Setup Rump, INS and PVM
+### Setup Rump, INS and PVM ???
     $ cd $MWROOT/util
 
     # copy contents of Makefile.template into Makefile for each project directory
@@ -119,8 +123,8 @@
     # set up the /mw key root in the XenStore
     $ ./mw_setkeys
 
-    # copy source code to PVM
-    $ ssh-copy-id $PVM_USER@$PVM_IP
+    # copy mwcomms source code to PVM
+    $ ssh-copy-id $PVM_USER@$PVM_IP  ??? is this needed ???
     $ ./mw_copy_to_pvm
 
     # build rumprun (using shell defined function)
@@ -134,11 +138,11 @@
     $ cd $INS_DIR
     $ make
 
-    # build mwcomms driver on PVM
+    # build mwcomms driver on PVM  ??? this is done on PVM ???
     $ cd ~/protvm/kernel/mwcomms
     $ make
 
-    # build shim
+    # build shim ??? this is done on PVM ???
     $ cd ~/protvm/user/wrapper
     $ make
 
@@ -152,6 +156,8 @@
 
     # load driver
     $ sudo insmod ~/protvm/kernel/mwcomms/mwcomms.ko
+
+
 
     # start the INS
     $ $INS_DIR/run.sh
