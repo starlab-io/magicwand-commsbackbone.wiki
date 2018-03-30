@@ -19,7 +19,7 @@
     $ sudo apt-get install linux-headers-$(uname -r)
 
 ### Install Xen
-    $ sudo apt-get install xen-hypervisor-4.6-amd64 libxen-dev
+    $ sudo apt-get install xen-hypervisor-4.6-amd64 libxen-dev xen-tools
 
     # reboot system off Xen kernel (this kernel will be the default in grub)
     $ sudo shutdown -r now
