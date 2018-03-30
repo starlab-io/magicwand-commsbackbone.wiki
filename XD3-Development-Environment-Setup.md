@@ -3,8 +3,8 @@
     - enable VT-d
 
 ### Install Ubuntu 16.04 desktop version
-    - choose LVM disk layout
-    - encrypt disk /home directory
+    - choose LVM disk layout  ??? maybe whole disk is better, and use FS disk images for VMs ???
+    - encrypt disk /home directory ???
 
 ### Shrink root logical volume
     # NOTE: By default the root LV will consume all available
@@ -19,19 +19,18 @@
     $ sudo shutdown -r now
 
 ### Install latest Linux 4.4.0 kernel
-    # 'mwcomms' driver has a dependency on the Linux 4.4 kernel
+
     $ sudo apt-cache search 'linux-image-4.4.0-([1-9]*)-generic'
     $ sudo apt-get install <latest_kernel>
     $ sudo shutdown -r now
 
     # May have to hit "Esc" during boot to manually select Linux 4.4.0 kernel
 
-### Install additional software and kernel headers
-    $ sudo apt-get install openssh-server git make gcc zlib1g-dev apache2 w3m
-    $ sudo apt-get install linux-headers-$(uname -r)
+### Install additional software on Dom0
+    $ sudo apt-get install openssh-server gcc
 
 ### Install Xen
-    $ sudo apt-get install xen-hypervisor-4.6-amd64 libxen-dev xen-tools
+    $ sudo apt-get install xen-hypervisor-4.6-amd64 xen-tools
 
     # reboot system off Xen kernel (this kernel will be the default in grub)
     $ sudo shutdown -r now
@@ -95,26 +94,37 @@
     # obtain the PVM guest console
     $ sudo xl console xd3-pvm   # login as user "root" with password "root"
 
+        # check kernel version (mwcomms driver has a dependency on the Linux 4.4 kernel)
+        $ uname -r
+
+        # create non-root user
+        $ adduser pvm
+        $ usermod -aG sudo pvm
+
+        # install additional software
+        $ apt-get install make gcc zlib1g-dev apache2 w3m libxen-dev
+        $ apt-get install linux-headers-$(uname -r)
+
         # obtain the PVM guest IP address and gateway
         $ ip addr show eth0 | grep 'inet '   # this is the PVM_IP
         $ ip route | grep default            # this is the _GW
 
         # drop the PVM guest console
+
         $ Ctrl-]
 
 ### Setup environment on Dom0
     # add the following environment variables to $HOME/.bashrc
     export MWROOT='/home/gregp/Projects/GIT/magicwand-commsbackbone'
-    export PVM_USER='gregp'
-    export PVM_USER_KEY='/home/gregp/.ssh/id_rsa'
+    export PVM_USER='pvm'
     export INS_DIR=$MWROOT'/ins/ins-rump/apps/ins-app'
     export RUMP_IP='192.168.1.100'   # IP address of Rump/INS (single INS instance)
     export PVM_IP='192.168.1.101'    # IP address of PVM
-    export _GW='192.168.1.1'         # IP address of gateway
+    export _GW='192.168.1.1'         # IP address of PVM gateway
 
-    # logout and log back in ???
+    # logout and log back in
 
-### Setup Rump, INS and PVM ???
+### Setup software build environment on Dom0
     $ cd $MWROOT/util
 
     # copy contents of Makefile.template into Makefile for each project directory
@@ -124,7 +134,7 @@
     $ ./mw_setkeys
 
     # copy mwcomms source code to PVM
-    $ ssh-copy-id $PVM_USER@$PVM_IP  ??? is this needed ???
+    $ ssh-copy-id $PVM_USER@$PVM_IP
     $ ./mw_copy_to_pvm
 
     # build rumprun (using shell defined function)
@@ -138,27 +148,34 @@
     $ cd $INS_DIR
     $ make
 
-    # build mwcomms driver on PVM  ??? this is done on PVM ???
-    $ cd ~/protvm/kernel/mwcomms
-    $ make
+### Setup PVM
+    $ ssh $PVM_USER@$PVM_IP
 
-    # build shim ??? this is done on PVM ???
+    # build shim
     $ cd ~/protvm/user/wrapper
     $ make
 
-    # add ld preload directive to /etc/apache2/envvars
-    export LD_PRELOAD=/home/gregp/protvm/user/wrapper/tcp_ip_wrapper.so
+    # add ld preload directive to apache2
+    $ sudo vi /etc/apache2/envvars
+    export LD_PRELOAD=/home/pvm/protvm/user/wrapper/tcp_ip_wrapper.so
 
-    # disable ipv6 in /etc/apache2/ports.conf (add '0.0.0.0:' to each port listed)
+    # disable ipv6 in apache2(add '0.0.0.0:' to each port listed)
+    $ sudo vi /etc/apache2/ports.conf
     Listen 0.0.0.0:80
     Listen 0.0.0.0:443
     Listen 0.0.0.0:443
 
+    # build and load mwcomms driver on PVM
+    $ cd ~/protvm/kernel/mwcomms
+    $ make
+
     # load driver
-    $ sudo insmod ~/protvm/kernel/mwcomms/mwcomms.ko
+    $ sudo insmod mwcomms.ko
 
+    # exit PVM
+    $ exit
 
-
+### Start INS and Apache2 on Dom0
     # start the INS
     $ $INS_DIR/run.sh
 
