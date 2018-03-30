@@ -172,15 +172,17 @@
     # load driver
     $ sudo insmod mwcomms.ko
 
+    # start apache
+    $ sudo apache2ctl start
+
     # exit PVM
     $ exit
 
-### Start INS and Apache2 on Dom0
+### Start INS
     # start the INS
     $ $INS_DIR/run.sh
 
-    # start apache
-    $ sudo apache2ctl start
+
 
     # NOTE: for Apache over Wordpress set HOSTNAME using Wordpress admin UI
 
