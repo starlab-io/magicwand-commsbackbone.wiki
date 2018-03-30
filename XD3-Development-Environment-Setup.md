@@ -61,19 +61,24 @@
     $ pwd   # this directory is MWROOT
 
 ### Setup Protected VM (PVM)
-    # script to create new Xen instance for PVM
-        #!/bin/sh
-        sudo xen-create-image \
-        --genpass=0 \
-        --password=root \
-        --hostname=xd3-pvm \
-        --dhcp \
-        --dir=/home/`whoami` \
-        --dist=xenial \
-        --vcpus=1 \
-        --memory=2048MB \
-        --size=20G \
-        | tee create-guest.log`
+    # create new Xen instance for PVM
+    $ sudo xen-create-image \
+          --genpass=0 \
+          --password=root \
+          --hostname=xd3-pvm \
+          --dhcp \
+          --dir=/home/`whoami` \
+          --dist=xenial \
+          --vcpus=1 \
+          --memory=2048MB \
+          --size=20G \
+          | tee create-guest.log
+
+    # boot the PVM guest
+    $ sudo xl create /etc/xen/xd3-pvm.cfg
+
+
+
 
     $ whoami   # this is the PVM_USER
     $ ip addr show xenbr0 | grep 'inet '   # this is the PVM_IP
