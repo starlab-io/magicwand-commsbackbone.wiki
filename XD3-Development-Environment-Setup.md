@@ -62,9 +62,8 @@
 
 ### Setup Protected VM (PVM)
     # script to create new Xen instance for PVM
-    #!/bin/sh
-
-`    sudo xen-create-image \
+        #!/bin/sh
+        sudo xen-create-image \
         --genpass=0 \
         --password=root \
         --hostname=xd3-pvm \
