@@ -67,8 +67,8 @@
         --genpass=0 \
         --password=root \
         --hostname=xd3-pvm \
-        --dhcp \`
-        --dir=/home/alex \
+        --dhcp \
+        --dir=/home/`whoami` \
         --dist=xenial \
         --vcpus=1 \
         --memory=2048MB \
