@@ -109,7 +109,7 @@
     # add ld preload directive to /etc/apache2/envvars
     export LD_PRELOAD=/home/gregp/protvm/user/wrapper/tcp_ip_wrapper.so
 
-    # disable ipv6 in /etc/apache2/ports.conf
+    # disable ipv6 in /etc/apache2/ports.conf (add '0.0.0.0:' to each port listed)
     Listen 0.0.0.0:80
     Listen 0.0.0.0:443
     Listen 0.0.0.0:443
