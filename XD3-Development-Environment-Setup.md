@@ -73,8 +73,10 @@
     $ pwd   # this directory is MWROOT
 
 ### Setup Protected VM (PVM)
+    # NOTE: this uses the --lvm option and requires VG "ubuntu-vg",
+    # the --dir option can be used for non VG configurations.
+
     # create new Xen instance for PVM
-    # NOTE: this use --lvm option, the --dir option can be used for non VG configurations
     $ sudo xen-create-image \
           --genpass=0 \
           --password=root \
