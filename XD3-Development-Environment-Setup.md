@@ -62,12 +62,13 @@
 
 ### Setup Protected VM (PVM)
     # create new Xen instance for PVM
+    # NOTE: this use --lvm option, the --dir option can be used for non VG configurations
     $ sudo xen-create-image \
           --genpass=0 \
           --password=root \
           --hostname=xd3-pvm \
           --dhcp \
-          --dir=/home/`whoami` \
+          --lvm=ubuntu-vg \
           --dist=xenial \
           --vcpus=1 \
           --memory=2048MB \
