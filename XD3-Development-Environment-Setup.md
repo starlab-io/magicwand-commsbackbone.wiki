@@ -64,17 +64,17 @@
     # script to create new Xen instance for PVM
     #!/bin/sh
 
-`    sudo xen-create-image \`
-        `--genpass=0 \`
-        `--password=root \`
-        `--hostname=xd3-pvm \`
-        `--dhcp \`
-        `--dir=/home/alex \`
-        `--dist=xenial \`
-        `--vcpus=1 \`
-        `--memory=2048MB \`
-        `--size=20G \`
-        `| tee create-guest.log`
+`    sudo xen-create-image \
+        --genpass=0 \
+        --password=root \
+        --hostname=xd3-pvm \
+        --dhcp \`
+        --dir=/home/alex \
+        --dist=xenial \
+        --vcpus=1 \
+        --memory=2048MB \
+        --size=20G \
+        | tee create-guest.log`
 
     $ whoami   # this is the PVM_USER
     $ ip addr show xenbr0 | grep 'inet '   # this is the PVM_IP
