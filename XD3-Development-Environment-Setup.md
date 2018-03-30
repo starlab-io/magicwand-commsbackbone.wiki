@@ -6,6 +6,18 @@
     - choose LVM disk layout
     - encrypt disk /home directory
 
+### Shrink root logical volume
+    # NOTE: By default the root LV will consume all available
+    # disk space, reduce the size to make room for VM LVs.
+
+    # boot from the Ubuntu install media and choose "Try Ubuntu"
+    $ sudo vgchange -a y
+    $ sudo e2fsck -fy /dev/ubuntu-vg/root
+    $ sudo resize2fs /dev/ubuntu-vg/root 24G
+    $ sudo lvreduce -L 24G /dev/ubuntu-vg/root
+    $ sudo e2fsck -fy /dev/ubuntu-vg/root
+    $ sudo shutdown -r now
+
 ### Install latest Linux 4.4.0 kernel
     # 'mwcomms' driver has a dependency on the Linux 4.4 kernel
     $ sudo apt-cache search 'linux-image-4.4.0-([1-9]*)-generic'
