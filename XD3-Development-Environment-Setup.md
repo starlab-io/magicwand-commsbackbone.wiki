@@ -115,7 +115,7 @@
     Listen 0.0.0.0:443
 
     # load driver
-    $ insmod mwcomms.ko
+    $ sudo insmod ~/protvm/kernel/mwcomms/mwcomms.ko
 
     # start the INS
     $ $INS_DIR/run.sh
