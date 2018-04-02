@@ -151,6 +151,10 @@
     Listen 0.0.0.0:443
     Listen 0.0.0.0:443
 
+    # setup Apache2 modules
+    $ sudo a2dismod mpm_event
+    $ sudo a2enmod mpm_prefork
+
     # build and load mwcomms driver on PVM
     $ cd ~/protvm/kernel/mwcomms
     $ make
