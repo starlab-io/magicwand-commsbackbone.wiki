@@ -131,9 +131,10 @@
     # 'dbgrebuildrump' attempts to cleanup previous builds
     $ dbgrebuildrump
 
-    # build INS
+    # build and start INS
     $ cd $INS_DIR
     $ make
+    $ ./run.sh
 
 ### Setup PVM
     $ ssh $PVM_USER@$PVM_IP
@@ -164,11 +165,6 @@
 
     # exit PVM
     $ exit
-
-### Start INS
-    # start the INS
-    $ $INS_DIR/run.sh
-
 
 
     # NOTE: for Apache over Wordpress set HOSTNAME using Wordpress admin UI
