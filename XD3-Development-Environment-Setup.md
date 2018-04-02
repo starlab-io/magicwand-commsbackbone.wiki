@@ -151,16 +151,16 @@
     Listen 0.0.0.0:443
     Listen 0.0.0.0:443
 
-    # setup Apache2 modules
-    $ sudo a2dismod mpm_event
-    $ sudo a2enmod mpm_prefork
-
     # build and load mwcomms driver on PVM
     $ cd ~/protvm/kernel/mwcomms
     $ make
 
     # load driver
     $ sudo insmod mwcomms.ko
+
+    # setup Apache2 modules
+    $ sudo a2dismod mpm_event
+    $ sudo a2enmod mpm_prefork
 
 ### Build and start INS on Dom0
     # ensure any previous INS instance has been destroyed
