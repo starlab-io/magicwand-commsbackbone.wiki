@@ -3,12 +3,12 @@
     - enable VT-d
 
 ### Install Ubuntu 16.04 desktop version
-    - choose LVM disk layout  ??? maybe whole disk is better, and use FS disk images for VMs ???
-    - encrypt disk /home directory ???
+    - choose LVM disk layout
+    - encrypt disk
 
 ### Shrink root logical volume
     # NOTE: By default the root LV will consume all available
-    # disk space, reduce the size to make room for VM LVs.
+    # disk space, reduce the size to make room for VM LVs if needed.
 
     # boot from the Ubuntu install media and choose "Try Ubuntu"
     $ sudo vgchange -a y
@@ -27,7 +27,7 @@
     # May have to hit "Esc" during boot to manually select Linux 4.4.0 kernel
 
 ### Install additional software on Dom0
-    $ sudo apt-get install openssh-server gcc
+    $ sudo apt-get install openssh-server gcc git
 
 ### Install Xen
     $ sudo apt-get install xen-hypervisor-4.6-amd64 xen-tools
