@@ -173,9 +173,9 @@
     $ sudo mkdir -p /var/log/output
     $ sudo apache2ctl start
 
-### Test setup is working
-    # startup Firefox on Dom0
-    # navigate to: 
+### Test setup is working on Dom0
+    # navigate to INS IP, should see default Apache2 webpage
+    $ firefox --new-tab $RUMP_IP
 
 
 
