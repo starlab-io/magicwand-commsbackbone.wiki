@@ -6,18 +6,6 @@
     - choose LVM disk layout
     - encrypt disk
 
-### Shrink root logical volume
-    # NOTE: By default the root LV will consume all available
-    # disk space, reduce the size to make room for VM LVs if needed.
-
-    # boot from the Ubuntu install media and choose "Try Ubuntu"
-    $ sudo vgchange -a y
-    $ sudo e2fsck -fy /dev/ubuntu-vg/root
-    $ sudo resize2fs /dev/ubuntu-vg/root 24G
-    $ sudo lvreduce -L 24G /dev/ubuntu-vg/root
-    $ sudo e2fsck -fy /dev/ubuntu-vg/root
-    $ sudo shutdown -r now
-
 ### Install latest Linux 4.4.0 kernel
 
     $ sudo apt-cache search 'linux-image-4.4.0-([1-9]*)-generic'
@@ -27,10 +15,10 @@
     # May have to hit "Esc" during boot to manually select Linux 4.4.0 kernel
 
 ### Install additional software on Dom0
-    $ sudo apt-get install openssh-server gcc git
+    $ sudo apt-get install openssh-server gcc git zlib1g-dev
 
 ### Install Xen
-    $ sudo apt-get install xen-hypervisor-4.6-amd64 xen-tools
+    $ sudo apt-get install xen-hypervisor-4.6-amd64 xen-tools libxen-dev
 
     # reboot system off Xen kernel (this kernel will be the default in grub)
     $ sudo shutdown -r now
@@ -85,13 +73,16 @@
           --size=20G \
           | tee create-guest.log
 
+    # load the loopback driver (if using --dir option above)
+    $ sudo modprobe loop max_loop=255
+
     # boot the PVM guest
     $ sudo xl create /etc/xen/xd3-pvm.cfg
 
-    # obtain the PVM guest console
-    $ sudo xl console xd3-pvm   # login as user "root" with password "root"
+    # obtain the PVM guest console (login as user "root" with password "root")
+    $ sudo xl console xd3-pvm
 
-        # check kernel version (mwcomms driver has a dependency on the Linux 4.4 kernel)
+        # check kernel version (mwcomms driver requires version 4.4.x)
         $ uname -r
 
         # create non-root user
@@ -99,7 +90,7 @@
         $ usermod -aG sudo pvm
 
         # install additional software
-        $ apt-get install make gcc zlib1g-dev apache2 w3m libxen-dev
+        $ apt-get install make gcc  apache2 w3m
         $ apt-get install linux-headers-$(uname -r)
 
         # obtain the PVM guest IP address and gateway
@@ -107,7 +98,6 @@
         $ ip route | grep default            # this is the _GW
 
         # drop the PVM guest console
-
         $ Ctrl-]
 
 ### Setup environment on Dom0
