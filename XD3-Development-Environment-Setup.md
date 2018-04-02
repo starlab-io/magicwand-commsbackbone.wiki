@@ -71,17 +71,6 @@
     $ cd magicwand-commsbackbone
     $ pwd   # this directory is MWROOT
 
-### Setup environment on Dom0
-    # add the following environment variables to $HOME/.bashrc
-    export MWROOT='/home/gregp/Projects/GIT/magicwand-commsbackbone'
-    export PVM_USER='pvm'
-    export INS_DIR=$MWROOT'/ins/ins-rump/apps/ins-app'
-    export RUMP_IP='192.168.1.100'   # IP address of Rump/INS (single INS instance)
-    export PVM_IP='192.168.1.101'    # IP address of PVM
-    export _GW='192.168.1.1'         # IP address of PVM gateway
-
-    # logout and log back in
-
 ### Create and boot protected VM (PVM)
     # create new Xen instance for PVM
     $ sudo xen-create-image \
@@ -120,6 +109,17 @@
         # drop the PVM guest console
 
         $ Ctrl-]
+
+### Setup environment on Dom0
+    # add the following environment variables to $HOME/.bashrc
+    export MWROOT='/home/gregp/Projects/GIT/magicwand-commsbackbone'
+    export PVM_USER='pvm'
+    export INS_DIR=$MWROOT'/ins/ins-rump/apps/ins-app'
+    export RUMP_IP='192.168.1.100'   # IP address of Rump/INS (single INS instance)
+    export PVM_IP='192.168.1.101'    # IP address of PVM
+    export _GW='192.168.1.1'         # IP address of PVM gateway
+
+    # logout and log back in
 
 ### Setup software build environment on Dom0
     $ cd $MWROOT/util
