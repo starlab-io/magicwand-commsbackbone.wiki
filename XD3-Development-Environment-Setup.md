@@ -1,4 +1,6 @@
-### System setup
+## Complete setup from scratch
+
+### System configuration
     - BIOS in Legacy mode
     - enable VT-d
 
@@ -176,6 +178,35 @@
 ### Test setup is working on Dom0
     # navigate to INS IP, should see default Apache2 webpage
     $ firefox --new-tab $RUMP_IP
+
+## Re-setup after a Dom0 reboot
+
+### Dom0
+    $ sudo modprobe loop max_loop=255
+    $ sudo xl create /etc/xen/xd3-pvm.cfg
+    $ cd $MWROOT/util
+    $ ./mw_prep
+    $ ./mw_setkeys
+    $ cd $MWROOT/ins/ins-rump
+    $ source RUMP_ENV.sh
+    $ dbgrebuildrump
+
+### PVM
+    $ ssh $PVM_USER@$PVM_IP
+    $ sudo insmod mwcomms.ko
+
+### Dom0
+    $ cd $INS_DIR
+    $ make
+    $ ./run.sh
+
+### PVM
+    $ sudo mkdir -p /var/log/output
+    $ sudo apache2ctl start
+
+### Dom0
+    $ firefox --new-tab $RUMP_IP
+
 
 
 
