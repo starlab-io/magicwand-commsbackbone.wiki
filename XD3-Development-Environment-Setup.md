@@ -117,6 +117,9 @@
     # copy contents of Makefile.template into Makefile for each project directory
     $ ./mw_prep
 
+    # destroy current INS
+    $ 
+
     # set up the /mw key root in the XenStore
     $ ./mw_setkeys
 
@@ -130,11 +133,6 @@
     # both 'dbgbuildrump' and 'dbgrebuildrump' are available
     # 'dbgrebuildrump' attempts to cleanup previous builds
     $ dbgrebuildrump
-
-    # build and start INS
-    $ cd $INS_DIR
-    $ make
-    $ ./run.sh
 
 ### Setup PVM
     $ ssh $PVM_USER@$PVM_IP
@@ -161,10 +159,16 @@
     $ sudo insmod mwcomms.ko
 
     # start apache
+    $ sudo mkdir /var/log/output
     $ sudo apache2ctl start
 
     # exit PVM
     $ exit
+
+### Build and start INS on Dom0
+    $ cd $INS_DIR
+    $ make
+    $ ./run.sh
 
 
     # NOTE: for Apache over Wordpress set HOSTNAME using Wordpress admin UI
