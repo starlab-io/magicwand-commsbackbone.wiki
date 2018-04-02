@@ -193,6 +193,7 @@
 
 ### PVM
     $ ssh $PVM_USER@$PVM_IP
+    $ cd ~/protvm/kernel/mwcomms
     $ sudo insmod mwcomms.ko
 
 ### Dom0
