@@ -118,7 +118,7 @@
     $ ./mw_prep
 
     # destroy current INS
-    $ 
+    $ sudo xl destroy mw-ins-rump
 
     # set up the /mw key root in the XenStore
     $ ./mw_setkeys
@@ -159,6 +159,8 @@
     $ sudo insmod mwcomms.ko
 
 ### Build and start INS on Dom0
+    # ensure any previous INS instance has been destroyed
+    # and XenStore is initialized and old keys are cleared
     $ cd $INS_DIR
     $ make
     $ ./run.sh
@@ -166,6 +168,12 @@
 ### Start Apache2 on PVM
     $ sudo mkdir -p /var/log/output
     $ sudo apache2ctl start
+
+### Test setup is working
+    # startup Firefox on Dom0
+    # navigate to: 
+
+
 
 
     # NOTE: for Apache over Wordpress set HOSTNAME using Wordpress admin UI
