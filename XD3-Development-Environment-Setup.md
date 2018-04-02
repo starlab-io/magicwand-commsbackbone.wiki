@@ -198,11 +198,9 @@
 
 ### Dom0
     $ cd $INS_DIR
-    $ make
     $ ./run.sh
 
 ### PVM
-    $ sudo mkdir -p /var/log/output
     $ sudo apache2ctl start
 
 ### Dom0
