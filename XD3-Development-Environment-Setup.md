@@ -95,19 +95,19 @@
 
         # obtain the PVM guest IP address and gateway
         $ ip addr show eth0 | grep 'inet '   # this is the PVM_IP
-        $ ip route | grep default            # this is the _GW
 
         # drop the PVM guest console
         $ Ctrl-]
 
 ### Setup environment on Dom0
+    $ ip route | grep default   # this is the _GW
     # add the following environment variables to $HOME/.bashrc
     export MWROOT='/home/gregp/Projects/GIT/magicwand-commsbackbone'
     export PVM_USER='pvm'
     export INS_DIR=$MWROOT'/ins/ins-rump/apps/ins-app'
-    export RUMP_IP='192.168.1.100'   # IP address of Rump/INS (single INS instance)
+    export RUMP_IP='192.168.1.100'   # Free IP address for Rump/INS (single INS instance)
+    export _GW='192.168.1.1'         # IP address of Rump/INS gateway
     export PVM_IP='192.168.1.101'    # IP address of PVM
-    export _GW='192.168.1.1'         # IP address of PVM gateway
 
     # logout and log back in
 
