@@ -107,7 +107,7 @@
     export MWROOT='/home/gregp/Projects/GIT/magicwand-commsbackbone'
     export PVM_USER='pvm'
     export INS_DIR=$MWROOT'/ins/ins-rump/apps/ins-app'
-    export RUMP_IP='192.168.1.100'   # Free IP address for Rump/INS (single INS instance)
+    export RUMP_IP='192.168.1.100'   # Free IP address for Rump/INS
     export _GW='192.168.1.1'         # IP address of Rump/INS gateway
     export PVM_IP='192.168.1.101'    # IP address of PVM
 
