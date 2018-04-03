@@ -205,3 +205,18 @@
 
 ### Dom0
     $ firefox --new-tab $RUMP_IP
+
+## Setup if switching magicwand-commsbackbone branches
+
+### Dom0
+    # cleanup existing git branch
+    $ cd $MWROOT
+    $ git checkout -- .
+    $ git clean -d -f
+    $ git checkout <branch>
+
+### PVM
+    # cleanup existing source code
+    $ cd ; rm -rf common exports protvm util
+
+### continue with full setup
