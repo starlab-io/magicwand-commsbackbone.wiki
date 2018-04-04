@@ -158,7 +158,7 @@
     $ make
 
     # load driver
-    $ sudo insmod mwcomms.ko
+    $ ./load.sh
 
     # setup Apache2 modules
     $ sudo a2dismod mpm_event
@@ -194,7 +194,7 @@
 ### PVM
     $ ssh $PVM_USER@$PVM_IP
     $ cd ~/protvm/kernel/mwcomms
-    $ sudo insmod mwcomms.ko
+    $ ./load.sh
 
 ### Dom0
     $ cd $INS_DIR
