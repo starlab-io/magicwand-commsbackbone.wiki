@@ -9,6 +9,16 @@
     # NOTE: Do NOT install or setup TLS/SSl
 
 ### Set hostname in WordPress Database on PVM
+During WordPress setup set the "WordPress Address (URL)" and "Site Address (URL)" to the PVM hostname.
+
+#### set hostname using WordPress admin GUI
+    # log into WordPress admin GUI
+    # navigate to "Settings" then to "General"
+    # set "WordPress Address (URL) value to "http://<pvm hostname>
+    # set "Site Address (URL) value to "http://<pvm hostname>
+    # click on "Save Change" at the bottom of the page
+
+#### set hostname using mysql on PVM
     $ mysql -u root -p
     mysql> USE wordpress;
     mysql> SELECT * from wp_options where option_name IN ("siteurl", "home");
