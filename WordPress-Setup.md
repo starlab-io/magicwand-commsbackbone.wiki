@@ -8,4 +8,17 @@
     # NOTE: Do NOT install any optional PHP packages
     # NOTE: Do NOT install or setup TLS/SSl
 
-    # NOTE: for Apache over Wordpress set HOSTNAME using Wordpress admin UI ???
+### Set hostname in WordPress Database on PVM
+    $ mysql -u root -p
+    mysql> USE wordpress;
+    mysql> SELECT * from wp_options where option_name IN ("siteurl", "home");
+
+    # check option_value for each field, should be "http://xd3-pvm" (hostname of PVM)
+
+    # set values if not correct
+    mysql> UPDATE wp_options SET option_value = 'http://xd3-pvm' WHERE option_name = 'home';
+    mysql> UPDATE wp_options SET option_value = 'http://xd3-pvm' WHERE option_name = 'siteurl';
+    mysql> SELECT * from wp_options where option_name IN ("siteurl", "home");
+    mysql> FLUSH TABLES wp_options;
+    mysql> quit
+    
