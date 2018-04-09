@@ -141,7 +141,7 @@
 
     # build shim
     $ cd ~/protvm/user/wrapper
-    $ make
+    $ make clean ; make
 
     # add ld preload directive to apache2
     $ sudo vi /etc/apache2/envvars
@@ -155,7 +155,7 @@
 
     # build and load mwcomms driver on PVM
     $ cd ~/protvm/kernel/mwcomms
-    $ make
+    $ make clean ; make
 
     # load driver
     $ sudo ./load.sh
