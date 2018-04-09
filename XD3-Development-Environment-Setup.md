@@ -168,7 +168,7 @@
     # ensure any previous INS instance has been destroyed
     # and XenStore is initialized and old keys are cleared
     $ cd $INS_DIR
-    $ make
+    $ make clean ; make
     $ ./run.sh
 
 ### Start Apache2 on PVM
