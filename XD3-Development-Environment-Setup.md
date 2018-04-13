@@ -205,6 +205,9 @@
 
 ### Dom0
     $ firefox --new-tab $RUMP_IP
+    # NOTE: To generate more Apache2 load, set the following parameters in Firefox "about:config"
+    # browser.cache.memory.enable "false"
+    # browser.cache.disk.enable "false"
 
 ## Setup if switching magicwand-commsbackbone branches
 
