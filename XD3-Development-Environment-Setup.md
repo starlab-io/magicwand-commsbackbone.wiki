@@ -61,7 +61,7 @@
     $ cd magicwand-commsbackbone
     $ pwd   # this directory is MWROOT
 
-### Create and boot protected VM (PVM)
+### Create and boot protected VM (PVM) on Dom0
     # create new Xen instance for PVM
     $ sudo xen-create-image \
           --genpass=0 \
