@@ -16,4 +16,4 @@ Apache Servers: 12713, 12714, 12715, 12716
 ```
 Loading the Wordpress Start Page Once:
 
-
+[[docs/apache2.trace]]
