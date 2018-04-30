@@ -1,5 +1,11 @@
 Output for the following scenario:
-'''
+
+Original Apache Process: 12710
+Root process: 12711
+First Apache server: 12712
+Apache Servers: 12713, 12714, 12715, 12716
+
+```
 <IfModule mpm_prefork_module>
         StartServers              1
         MinSpareServers           0
@@ -7,7 +13,7 @@ Output for the following scenario:
         MaxRequestWorkers         4
         MaxConnectionsPerChild    0
 </IfModule>
-'''
+```
 Loading the Wordpress Start Page Once:
 
 
