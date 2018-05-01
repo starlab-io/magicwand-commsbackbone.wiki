@@ -1,7 +1,15 @@
 Test Plan - Core XD3 framework
 
 ## Phase 1 - Continuous Integration
-Use Jenkins to automate basic testing ? 
+Use Jenkins to automate basic testing ?
+Could Jenkins run test on our dev box, check who the commit came from ?
+Where is the Jenkins server located ? Could we setup a dev system just for CI ?
+Maybe we each one of us has a "testing" pvm on our dev box that jenkins spins up ?
+    - compile mwcomms, shim and ins code
+    - load/unload mwcomms driver in PVM
+    - start/destroy INS VM
+    - full stack testing (load mwcomms, start INS, start apaches, run ab, shutdown apache/INS
+    - run functional, stress and perf testing in environment if possible
 
 ## Phase 2 - Integration
 Basic configuration working allowing for integration into larger TwoSixLabs environment.
@@ -18,6 +26,7 @@ Basic configuration working allowing for integration into larger TwoSixLabs envi
     - Run apache benchmark in a loop for one hour (ab -n 500 -c 10 http://xd3-pvm:80/ ; sleep 300)
     - Run apache benchmark in a loop for 25 iterations (ab -n 500 -c 10 http://xd3-pvm:80/ ; stop apache2 ; start apach2)
     - Start/stop full stack several times (load mwcomms, start INS, start apache2, run ab, stop apache2, unload mwcomms, destroy INS)
+    - Performance testing (compare non-xd3 stack with xd3 stack using "ab") ?
 
 ### Monitoring
     - Firefox web browser display
