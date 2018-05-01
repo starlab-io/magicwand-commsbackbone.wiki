@@ -5,8 +5,6 @@
 Integration status goes here
 
 ***
-perhaps a line?
-****
 
 ## Diversification
 
