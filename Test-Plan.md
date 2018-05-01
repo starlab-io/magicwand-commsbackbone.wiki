@@ -14,11 +14,10 @@ Basic configuration working allowing for integration into larger TwoSixLabs envi
     - default Apache2 configuration (including mpm_prefork)
 
 ### Testing
-    - Launch Firefox load Apache2 web page multiple times
-    - Run Apache Benchmark "ab" in a loop for one hour (ab -n 500 -c 10 http://xd3-pvm:80/ ; sleep 300)
-    - Stop Apache2
-    - Unload mwcomms driver
-    - Destroy INS VM
+    - Launch Firefox load apache2 web page multiple times (firefox disk/memory caching disabled)
+    - Run apache benchmark in a loop for one hour (ab -n 500 -c 10 http://xd3-pvm:80/ ; sleep 300)
+    - Run apache benchmark in a loop for 25 iterations (ab -n 500 -c 10 http://xd3-pvm:80/ ; stop apache2 ; start apach2)
+    - Start/stop full stack several times (load mwcomms, start INS, start apache2, run ab, stop apache2, unload mwcomms, destroy INS)
 
 ### Monitoring
     - Firefox web browser display
