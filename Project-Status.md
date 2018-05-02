@@ -7,11 +7,12 @@ This page provides a three month project plan and is updated on the first day of
 ***
 
 ## **Milestone:** Integration - Single INS
-Get INS stack running on DMZ system with TwoSixLabs software stack enabled, run our Integration (single INS) test plan and have TwoSixLabs run their test plan.
+INS software stack running on DMZ system with TwoSixLabs software stack enabled.
 
-#### [Issue list](https://github.com/twosixlabs/magicwand-commsbackbone/milestone/4)
-#### Completion Date: May 30th 2018
-#### Status: In Progress (88% complete)
+#### [Tasks/Schedule/Status](https://github.com/twosixlabs/magicwand-commsbackbone/milestone/4)
+#### Priority: High
+#### Status: In Progress
+#### Completion Criteria: [Single INS Test Plan]()
 
 ***
 
