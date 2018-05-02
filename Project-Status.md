@@ -1,12 +1,19 @@
-# Magicwand Project Plan (May/April/June 2018)
+# Magicwand Project Plan
 
-This page provides a three month project plan and is updated on the first day of each month.
+This page provides a three month project plan and is updated on the first day of each month. It specifies which milestones will be worked on and their status.
 
-## Integration
+**Current Window:**  May/April/June 2018
 
-Integration status goes here
+## **Milestone:** Integration - Single INS
+A sentence explaining what we are doing and status.
+
+    - [Issue list](https://github.com/twosixlabs/magicwand-commsbackbone/milestone/4)
+    - Completion Date: May 30th 2018
+    - Status: In Progress (75% complete)
 
 ***
+
+## **Milestone:** Integration - Multiple INS
 
 ## Diversification
 
