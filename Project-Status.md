@@ -12,7 +12,7 @@ Single INS software stack running on DMZ system with TwoSixLabs software stack e
 * **Priority:** High
 * **Completion:** StarLab test plan passes and TwoSixLab test plan passes
 * [Tasks/Schedule/Status](https://github.com/twosixlabs/magicwand-commsbackbone/milestone/4)
-* [Single INS Test Plan](https://github.com/twosixlabs/magicwand-commsbackbone/wiki/Test-Plan#milestone-single-ins-integration)
+* [Test Plan](https://github.com/twosixlabs/magicwand-commsbackbone/wiki/Test-Plan#milestone-single-ins-integration)
 
 ***
 
@@ -22,7 +22,7 @@ Multiple INS stack running on DMZ system with TwoSixLabs software stack enabled.
 * **Priority:** High
 * **Completion:** StarLab test plan passes and TwoSixLab test plan passes
 * [Tasks/Schedule/Status](https://github.com/twosixlabs/magicwand-commsbackbone/milestone/3)
-* [Single INS Test Plan](https://github.com/twosixlabs/magicwand-commsbackbone/wiki/Test-Plan#milestone-multiple-ins-integration)
+* [Test Plan](https://github.com/twosixlabs/magicwand-commsbackbone/wiki/Test-Plan#milestone-multiple-ins-integration)
 
 ***
 
