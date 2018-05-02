@@ -7,9 +7,9 @@ This page provides a three month project plan and is updated on the first day of
 ## **Milestone:** Integration - Single INS
 A sentence explaining what we are doing and status.
 
-    - [Issue list](https://github.com/twosixlabs/magicwand-commsbackbone/milestone/4)
-    - Completion Date: May 30th 2018
-    - Status: In Progress (75% complete)
+### [Issue list](https://github.com/twosixlabs/magicwand-commsbackbone/milestone/4)
+### Completion Date: May 30th 2018
+### Status: In Progress (75% complete)
 
 ***
 
