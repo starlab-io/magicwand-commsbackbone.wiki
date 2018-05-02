@@ -1,7 +1,7 @@
 ## Magicwand Project Plan
 
 This page provides a three month project plan and is updated on the first day of each month. It specifies which milestones will be worked on within the plan window and the current status.
-* Plan Window:  May/June/July 2018
+* Window:  May/June/July 2018
 * Resource: Alex Speasmaker (100%), Greg Pearson (100%)
 
 ***
