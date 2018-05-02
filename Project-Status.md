@@ -1,6 +1,6 @@
-# Magicwand project status
+# Magicwand Project Plan (May/April/June 2018)
 
-This page is intended to provide status for the current 3 month moving window for the magicwand-commmsbackbone project.  This page is updated once a month.
+This page provides a three month project plan and is updated on the first day of each month.
 
 ## Integration
 
