@@ -3,15 +3,15 @@
 ***
 
 ### Milestone: Continuous Integration
-    - Use Jenkins to automate basic testing ?
-    - Could Jenkins run test on our dev box, check who the commit came from ?
-    - Where is the Jenkins server located ? Could we setup a dev system just for CI ?
-    - Maybe we each one of us has a "testing" pvm on our dev box that jenkins spins up ?
-    - compile mwcomms, shim and ins code
-    - load/unload mwcomms driver in PVM
-    - start/destroy INS VM
-    - full stack testing (load mwcomms, start INS, start apaches, run ab, shutdown apache/INS
-    - run functional, stress and perf testing in environment if possible
+*     Use Jenkins to automate basic testing ?
+*     Could Jenkins run test on our dev box, check who the commit came from ?
+*     Where is the Jenkins server located ? Could we setup a dev system just for CI ?
+*     Maybe we each one of us has a "testing" pvm on our dev box that jenkins spins up ?
+*     compile mwcomms, shim and ins code
+*     load/unload mwcomms driver in PVM
+*     start/destroy INS VM
+*     full stack testing (load mwcomms, start INS, start apaches, run ab, shutdown apache/INS
+*     run functional, stress and perf testing in environment if possible
 
 ### Milestone: Single INS Integration
 Single INS configuration working allowing for integration into larger TwoSixLabs DMZ environment.
@@ -53,7 +53,7 @@ Single INS configuration working allowing for integration into larger TwoSixLabs
 
 ***
 
-### Milestone: Single INS Integration
+### Milestone: Multiple INS Integration
 Single INS configuration working allowing for integration into larger TwoSixLabs DMZ environment.
 
 #### Configuration
@@ -96,6 +96,6 @@ Single INS configuration working allowing for integration into larger TwoSixLabs
 ### Milestone: Diversification
 Enable applications beyond Apache2 to run in the Magicwand environment.
 
-    [Tasks/Schedule/Status](https://github.com/twosixlabs/magicwand-commsbackbone/milestone/5)
+[Tasks/Schedule/Status](https://github.com/twosixlabs/magicwand-commsbackbone/milestone/5)
 
 ***
