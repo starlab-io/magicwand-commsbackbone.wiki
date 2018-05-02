@@ -4,7 +4,7 @@
 
 ### Milestone: Continuous Integration
 Use Jenkins to automate basic testing.
-[Tasks/Schedule/Status](https://github.com/twosixlabs/magicwand-commsbackbone/milestone/7)
+* [Milestone Details](https://github.com/twosixlabs/magicwand-commsbackbone/milestone/7)
 
 * Could Jenkins run test on our dev box, check who the commit came from ?
 * Where is the Jenkins server located ? Could we setup a dev system just for CI ?
@@ -17,7 +17,7 @@ Use Jenkins to automate basic testing.
 
 ### Milestone: Single INS Integration
 Single INS configuration working allowing for integration into larger TwoSixLabs DMZ environment.
-[Tasks/Schedule/Status](https://github.com/twosixlabs/magicwand-commsbackbone/milestone/4)
+* [Milestone Details](https://github.com/twosixlabs/magicwand-commsbackbone/milestone/4)
 
 **Configuration -----**
 * Single INS instance
@@ -57,7 +57,7 @@ Single INS configuration working allowing for integration into larger TwoSixLabs
 
 ### Milestone: Multiple INS Integration
 Multiple INS configuration working allowing for integration into larger TwoSixLabs DMZ environment.
-[Tasks/Schedule/Status](https://github.com/twosixlabs/magicwand-commsbackbone/milestone/3)
+* [Milestone Details](https://github.com/twosixlabs/magicwand-commsbackbone/milestone/3)
 
 **Configuration -----**
 * Multiple INS (max instances ?)
@@ -98,12 +98,21 @@ Multiple INS configuration working allowing for integration into larger TwoSixLa
 
 ### Milestone: Diversification
 Enable applications beyond Apache2 to run in the Magicwand environment.
-[Tasks/Schedule/Status](https://github.com/twosixlabs/magicwand-commsbackbone/milestone/5)
+* [Milestone Details](https://github.com/twosixlabs/magicwand-commsbackbone/milestone/5)
 
 **Configuration -----**
+*
+
 **Testing -----**
+*
+
 **Monitoring -----**
+*
+
 **Verification  -----**
+*
+
 **Enhancements -----**
+*
 
 ***
