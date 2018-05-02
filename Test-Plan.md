@@ -2,10 +2,8 @@
 
 ***
 
-### Milestone: Continuous Integration
+### Milestone: [Continuous Integration](https://github.com/twosixlabs/magicwand-commsbackbone/milestone/7)
 Use Jenkins to automate basic testing.
-* [Milestone Details](https://github.com/twosixlabs/magicwand-commsbackbone/milestone/7)
-
 * Could Jenkins run test on our dev box, check who the commit came from ?
 * Where is the Jenkins server located ? Could we setup a dev system just for CI ?
 * Maybe we each one of us has a "testing" pvm on our dev box that jenkins spins up ?
@@ -15,9 +13,8 @@ Use Jenkins to automate basic testing.
 * full stack testing (load mwcomms, start INS, start apaches, run ab, shutdown apache/INS
 * run functional, stress and perf testing in environment if possible
 
-### Milestone: Single INS Integration
+### Milestone: [Single INS Integration](https://github.com/twosixlabs/magicwand-commsbackbone/milestone/4)
 Single INS configuration working allowing for integration into larger TwoSixLabs DMZ environment.
-* [Milestone Details](https://github.com/twosixlabs/magicwand-commsbackbone/milestone/4)
 
 **Configuration -----**
 * Single INS instance
@@ -55,9 +52,8 @@ Single INS configuration working allowing for integration into larger TwoSixLabs
 
 ***
 
-### Milestone: Multiple INS Integration
+### Milestone: [Integration - Multiple INS](https://github.com/twosixlabs/magicwand-commsbackbone/milestone/3)
 Multiple INS configuration working allowing for integration into larger TwoSixLabs DMZ environment.
-* [Milestone Details](https://github.com/twosixlabs/magicwand-commsbackbone/milestone/3)
 
 **Configuration -----**
 * Multiple INS (max instances ?)
@@ -96,9 +92,8 @@ Multiple INS configuration working allowing for integration into larger TwoSixLa
 
 ***
 
-### Milestone: Diversification
+### Milestone: [Diversification](https://github.com/twosixlabs/magicwand-commsbackbone/milestone/5)
 Enable applications beyond Apache2 to run in the Magicwand environment.
-* [Milestone Details](https://github.com/twosixlabs/magicwand-commsbackbone/milestone/5)
 
 **Configuration -----**
 *
