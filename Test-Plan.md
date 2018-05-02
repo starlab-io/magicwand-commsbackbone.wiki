@@ -16,12 +16,12 @@
 ### Milestone: Single INS Integration
 Single INS configuration working allowing for integration into larger TwoSixLabs DMZ environment.
 
-#### Configuration
-    - Single INS
-    - Single PVM
-    - Apache2 + WordPress
-    - TCP wrapper library
-    - default Apache2 configuration (including mpm_prefork)
+**Configuration:**
+* Single INS
+* Single PVM
+* TCP/IP Shim Library
+* Apache2 + WordPress
+* Default Apache2 configuration (including mpm_prefork)
 
 #### Testing
     - Launch Firefox load apache2 web page multiple times (firefox disk/memory caching disabled)
