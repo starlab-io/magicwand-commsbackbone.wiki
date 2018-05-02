@@ -30,4 +30,7 @@ Multiple INS stack running on DMZ system with TwoSixLabs software stack enabled.
 * **State:** Not Started | In Progress | Blocked (reason) | Completed
 * **Priority:** High | Low
 
+**Process**
+* Any milestone listed on this page must have the "Due Date" set to the target completion date.
+
 ***
