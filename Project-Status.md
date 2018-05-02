@@ -4,6 +4,8 @@ This page provides a three month project plan and is updated on the first day of
 
 #### Current Window:  May/April/June 2018
 
+***
+
 ## **Milestone:** Integration - Single INS
 Get INS stack running on DMZ system with TwoSixLabs software stack enabled, run our Integration (single Ins) test plan and have TwoSixLabs run their test plan.
 
