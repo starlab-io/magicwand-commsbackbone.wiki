@@ -9,15 +9,15 @@ Get INS stack running on DMZ system with TwoSixLabs software stack enabled, run 
 
 #### [Issue list](https://github.com/twosixlabs/magicwand-commsbackbone/milestone/4)
 #### Completion Date: May 30th 2018
-#### Status: In Progress (75% complete)
+#### Status: In Progress (88% complete)
 
 ***
 
 ## **Milestone:** Integration - Multiple INS
 Get multiple INS stack running on DMZ system with TwoSixLabs software stackenabled, run our Integration (multiple INS) test plan and have TwoSixLabs run their test plan.
 
-#### [Issue list](https://github.com/twosixlabs/magicwand-commsbackbone/milestone/4)
-#### Completion Date: May 30th 2018
-#### Status: In Progress (75% complete)
+#### [Issue list](https://github.com/twosixlabs/magicwand-commsbackbone/milestone/3)
+#### Completion Date: June 13th 2018
+#### Status: In Progress (71% complete)
 
 ***
