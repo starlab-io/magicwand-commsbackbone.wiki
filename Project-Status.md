@@ -1,5 +1,7 @@
 # Magicwand project status
 
+This page is intended to provide status for the current 3 month moving window for the magicwand-commmsbackbone project.  This page is updated once a month.
+
 ## Integration
 
 Integration status goes here
