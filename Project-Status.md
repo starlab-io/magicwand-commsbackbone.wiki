@@ -27,7 +27,7 @@ Multiple INS stack running on DMZ system with TwoSixLabs software stack enabled.
 ***
 
 ### Legend
-* Priority: High|Low
-* Status: Not Started | In Progress | Blocked (reason) | Completed
+* **Priority:** High | Low
+* **Status:** Not Started | In Progress | Blocked (reason) | Completed
 
 ***
