@@ -27,6 +27,16 @@ Multiple INS stack running on DMZ system with TwoSixLabs software stack enabled.
 
 ***
 
+### Milestone: Support for basic INS performance testing and reporting
+Come up with a set of tools, scripts and documentation to allow basic Apache2 performance testing with and without INS stack.
+* **State:** Not Started
+* **Priority:** Low
+* **Completion:** Tool/procedure to perform basic performance regression testing
+* [Tasks/Schedule/Status](https://github.com/twosixlabs/magicwand-commsbackbone/milestone/10)
+* [Test Plan](https://github.com/twosixlabs/magicwand-commsbackbone/wiki/Test-Plan#basic-performance-regression-testing)
+
+***
+
 **Legend**
 * **State:** Not Started | In Progress | Blocked (reason) | Completed
 * **Priority:** High | Low
