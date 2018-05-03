@@ -92,7 +92,7 @@ Multiple INS configuration working allowing for integration into larger TwoSixLa
 
 ***
 
-### Milestone: Basic Performance Regression Testing
+### Basic Performance Regression Testing
 Basic performance regression test comparing Apache2 performance with and without INS stack.
 
 **Configuration -----**
