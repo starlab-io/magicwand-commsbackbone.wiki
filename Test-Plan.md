@@ -92,6 +92,26 @@ Multiple INS configuration working allowing for integration into larger TwoSixLa
 
 ***
 
+### Milestone: Basic Performance Regression Testing
+Basic performance regression test comparing Apache2 performance with and without INS stack.
+
+**Configuration -----**
+*
+
+**Testing -----**
+*
+
+**Monitoring -----**
+*
+
+**Verification  -----**
+*
+
+**Enhancements -----**
+*
+
+***
+
 ### Milestone: [Diversification](https://github.com/twosixlabs/magicwand-commsbackbone/milestone/5)
 Enable applications beyond Apache2 to run in the Magicwand environment.
 
