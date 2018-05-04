@@ -42,7 +42,7 @@ This milestone will be used to track non-blocking fixes and enhancements that do
 * **State:** In Progress
 * **Priority:** Low
 * **Completion:** Completion criteria and status tracked in individual issue
-* [Tasks/Schedule/Status](https://github.com/twosixlabs/magicwand-commsbackbone)
+* [Tasks/Schedule/Status](https://github.com/twosixlabs/magicwand-commsbackbone/milestone/11)
 
 ***
 
