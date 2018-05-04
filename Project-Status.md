@@ -37,6 +37,15 @@ Come up with a set of tools, scripts and documentation to allow basic Apache2 pe
 
 ***
 
+### Milestone: Support for basic INS performance testing and reporting
+Come up with a set of tools, scripts and documentation to allow basic Apache2 performance testing with and without INS stack.
+* **State:** In Progress
+* **Priority:** Low
+* **Completion:** Completion criteria and status tracked in individual issue
+* [Tasks/Schedule/Status](https://github.com/twosixlabs/magicwand-commsbackbone)
+
+***
+
 **Legend**
 * **State:** Not Started | In Progress | Blocked (reason) | Completed
 * **Priority:** High | Low
