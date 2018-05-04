@@ -37,8 +37,8 @@ Come up with a set of tools, scripts and documentation to allow basic Apache2 pe
 
 ***
 
-### Milestone: Support for basic INS performance testing and reporting
-Come up with a set of tools, scripts and documentation to allow basic Apache2 performance testing with and without INS stack.
+### Milestone: Bugs of the week
+This milestone will be used to track non-blocking fixes and enhancements that don't fit into an existing milestone or are features found in completed milestones.
 * **State:** In Progress
 * **Priority:** Low
 * **Completion:** Completion criteria and status tracked in individual issue
