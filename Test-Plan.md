@@ -13,8 +13,8 @@ Use Jenkins to automate regression testing.
 * full stack testing (load mwcomms, start INS, start apaches, run ab, shutdown apache/INS
 * run functional, stress and perf testing in environment if possible
 
-### Milestone: [Integration - Single INS](https://github.com/twosixlabs/magicwand-commsbackbone/milestone/4)
-Single INS configuration working allowing for integration into larger TwoSixLabs DMZ environment.
+### Base Integration - Single INS
+Basic regression testing on a single INS instance configuration running Apache2 application.
 
 **Configuration -----**
 * Single INS instance
@@ -52,8 +52,8 @@ Single INS configuration working allowing for integration into larger TwoSixLabs
 
 ***
 
-### Milestone: [Integration - Multiple INS](https://github.com/twosixlabs/magicwand-commsbackbone/milestone/3)
-Multiple INS configuration working allowing for integration into larger TwoSixLabs DMZ environment.
+### Base Integration - Multiple INS
+Basic regression testing on a multiple INS instance configuration running Apache2 application.
 
 **Configuration -----**
 * Multiple INS (max instances ?)
@@ -112,8 +112,8 @@ Basic performance regression test comparing Apache2 performance with and without
 
 ***
 
-### Milestone: [Diversification](https://github.com/twosixlabs/magicwand-commsbackbone/milestone/5)
-Enable applications beyond Apache2 to run in the Magicwand environment.
+### Test Section Template
+Test section template description.
 
 **Configuration -----**
 *
