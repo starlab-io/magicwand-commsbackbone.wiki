@@ -2,8 +2,8 @@
 
 ***
 
-### Milestone: [Continuous Integration](https://github.com/twosixlabs/magicwand-commsbackbone/milestone/7)
-Use Jenkins to automate basic testing.
+### Continuous Integration
+Use Jenkins to automate regression testing.
 * Could Jenkins run test on our dev box, check who the commit came from ?
 * Where is the Jenkins server located ? Could we setup a dev system just for CI ?
 * Maybe we each one of us has a "testing" pvm on our dev box that jenkins spins up ?
