@@ -46,3 +46,13 @@ coding: gzip, deflate\r\nAccept-Language: en-US,en;q=0.9\r\n\r\n", 8000) = 478
 624   20:20:47 write(6, "10.30.30.107 - - [14/May/2018:20:20:47 +0000] \"GET /wp-content/themes/twentyseventeen/assets/images/header.jpg HTTP/1.1\" 200 114854\n", 132) = 132
 624   20:20:47 close(9)  
 ```
+
+This is the vanilla output of one resource, 
+```
+wget http://wordpress_hostname/wp-content/themes/twentyseventeen/assets/images/header.jpg
+```
+
+Differences between this output and the newer apache we've been testing against
+1) accept instead of accept4 - instead of accept4 with the socket options, accept is called, and fcntl is called immediately after to set the SOCK_NONBLOCK option.
+
+2) TCP_CORK is an option that is being set that I don't fully understand.
