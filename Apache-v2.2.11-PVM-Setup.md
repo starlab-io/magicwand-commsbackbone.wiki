@@ -41,7 +41,6 @@ This assumes the bare metal Ubuntu 16.04 Xen environment is already setup.
         # change hostname in /etc/hostname and /etc/hosts to "xd3-pvm"
         $ sudo shutdown -r now
 
-
         # drop the PVM guest console
         $ Ctrl-]
 
@@ -127,19 +126,19 @@ This assumes the bare metal Ubuntu 16.04 Xen environment is already setup.
     $ make clean ; make
     $ ./run.sh
 
-### Start Apache2 on PVM
+### Start Apache on PVM
     $ sudo mkdir -p /var/log/output
-    $ sudo apache2ctl start
+    $ sudo /opt/httpd/bin/apachectl start
 
 ### Test setup is working on Dom0
-    # navigate to INS IP, should see default Apache2 webpage
+    # navigate to INS IP, should see default Apache webpage
     $ firefox --new-tab $RUMP_IP
 
 ## Re-setup after a Dom0 reboot
 
 ### Dom0
     $ sudo modprobe loop max_loop=255
-    $ sudo xl create /etc/xen/xd3-pvm.cfg
+    $ sudo xl create /etc/xen/xd3-pvm2.cfg
     $ cd $MWROOT/util
     $ ./mw_prep
     $ ./mw_setkeys
@@ -157,11 +156,11 @@ This assumes the bare metal Ubuntu 16.04 Xen environment is already setup.
     $ ./run.sh
 
 ### PVM
-    $ sudo apache2ctl start
+    $ sudo /opt/httpd/bin/apachectl start
 
 ### Dom0
     $ firefox --new-tab $RUMP_IP
-    # NOTE: To generate more Apache2 load, set the following parameters in Firefox "about:config"
+    # NOTE: To generate more Apache load, set the following parameters in Firefox "about:config"
     # browser.cache.memory.enable "false"
     # browser.cache.disk.enable "false"
 
