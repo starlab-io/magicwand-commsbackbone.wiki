@@ -32,7 +32,8 @@ This assumes the bare metal Ubuntu 16.04 Xen environment is already setup.
         $ usermod -aG sudo pvm
 
         # install additional software
-        $ apt-get install make gcc linux-headers-$(uname -r)
+        $ apt-get update ; apt-get dist-upgrade
+        $ apt-get install make gcc wget linux-headers-$(uname -r)
 
         # obtain the PVM guest IP address and gateway
         $ ip addr show eth0 | grep 'inet '   # this is the PVM_IP
@@ -41,7 +42,11 @@ This assumes the bare metal Ubuntu 16.04 Xen environment is already setup.
         $ sudo shutdown -r now
 
         # install apache v2.2.11
-        
+        $ mkdir -p /opt/httpd/src ; cd /opt/httpd
+        $ wget http://archive.apache.org/dist/httpd/httpd-2.2.11.tar.gz
+        $ tar -zxvf httpd-2.2.11.tar.gz -C src
+        $ cd src/httpd-2.2.11
+        $ ./configure --prefix=/opt/httpd/ --with-included-apr
 
         # drop the PVM guest console
         $ Ctrl-]
