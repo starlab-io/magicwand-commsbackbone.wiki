@@ -1,72 +1,12 @@
-## Complete setup from scratch
-
-### System configuration
-    - BIOS in Legacy mode
-    - enable VT-d
-
-### Install Ubuntu 16.04 desktop version
-    - choose LVM disk layout
-    - encrypt disk
-
-### Install latest Linux 4.4.0 kernel
-
-    $ sudo apt-cache search 'linux-image-4.4.0-([1-9]*)-generic'
-    $ sudo apt-get install <latest_kernel>
-    $ sudo shutdown -r now
-
-    # May have to hit "Esc" during boot to manually select Linux 4.4.0 kernel
-
-### Install additional software on Dom0
-    $ sudo apt-get install openssh-server gcc git zlib1g-dev
-
-### Install Xen
-    $ sudo apt-get install xen-hypervisor-4.6-amd64 xen-tools libxen-dev
-
-    # reboot system off Xen kernel (this kernel will be the default in grub)
-    $ sudo shutdown -r now
-
-    # verify the installation suceeded
-    $ sudo xl list
-
-### Setup bridged networking on Dom0
-    # stop and disable Network Manager (systemd method)
-    $ sudo systemctl stop network-manager
-    $ sudo systemctl disable network-manager
-
-    # setup /etc/network/interfaces file,
-    # where <interface> is your wired network interface
-
-    auto lo <interface> xenbr0
-    iface lo inet loopback
-    
-    iface <interface> inet manual
-    
-    iface xenbr0 inet dhcp
-        bridge_ports <interface>
-
-    # reboot system so new network settings take effect
-    $ sudo shutdown -r now
-
-    # verify network
-    $ brctl show
-
-### Setup XD3 software on Dom0
-    # create SSH key if needed (add to github)
-    $ ssh-keygen
-
-    # choose a directory for the project and clone the git repository
-    $ mkdir -p /home/gregp/Projects/GIT
-    $ cd /home/gregp/Projects/GIT
-    $ git clone git@github.com:twosixlabs/magicwand-commsbackbone.git
-    $ cd magicwand-commsbackbone
-    $ pwd   # this directory is MWROOT
+## PVM Setup with Apache v2.2.11
+This assumes the bare metal Ubuntu 16.04 Xen environment is already setup.
 
 ### Create and boot protected VM (PVM) on Dom0
     # create new Xen instance for PVM
     $ sudo xen-create-image \
           --genpass=0 \
           --password=root \
-          --hostname=xd3-pvm \
+          --hostname=xd3-pvm2 \
           --dhcp \
           --dir=$HOME \
           --dist=xenial \
@@ -79,10 +19,10 @@
     $ sudo modprobe loop max_loop=255
 
     # boot the PVM guest
-    $ sudo xl create /etc/xen/xd3-pvm.cfg
+    $ sudo xl create /etc/xen/xd3-pvm2.cfg
 
     # obtain the PVM guest console (login as user "root" with password "root")
-    $ sudo xl console xd3-pvm
+    $ sudo xl console xd3-pvm2
 
         # check kernel version (mwcomms driver requires version 4.4.x)
         $ uname -r
@@ -92,11 +32,16 @@
         $ usermod -aG sudo pvm
 
         # install additional software
-        $ apt-get install make gcc  apache2 w3m
-        $ apt-get install linux-headers-$(uname -r)
+        $ apt-get install make gcc linux-headers-$(uname -r)
 
         # obtain the PVM guest IP address and gateway
         $ ip addr show eth0 | grep 'inet '   # this is the PVM_IP
+
+        # change hostname in /etc/hostname and /etc/hosts to "xd3-pvm"
+        $ sudo shutdown -r now
+
+        # install apache v2.2.11
+        
 
         # drop the PVM guest console
         $ Ctrl-]
