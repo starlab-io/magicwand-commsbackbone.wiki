@@ -133,3 +133,17 @@ This assumes the bare metal Ubuntu 16.04 Xen environment is already setup.
 ### Test setup is working on Dom0
     # navigate to INS IP, should see default Apache webpage
     $ firefox --new-tab $RUMP_IP
+
+### PHP setup
+    $ sudo /opt/httpd/bin/apachectl stop
+    $ sudo apt-get install libxml2-dev -y
+    $ cd $HOME ; mkdir php ; cd php
+    $ wget https://php.net/get/php-5.5.38.tar.gz/from/this/mirror -O php-5.5.38.tar.gz
+    $ tar -xvf php-5.5.38.tar.gz
+    $ php-5.5.38
+    $ sudo ./configure --with-apxs2=/opt/httpd/bin/apxs --with-mysql
+    $ sudo make
+    $ sudo make install
+    ### ? RUN cp php.ini-development /usr/local/lib/php.ini
+    $ sudo sed -i '1i<FilesMatch "\.ph(p[2-6]?|tml)$">\n    SetHandler application/x-httpd-php\n</FilesMatch>' /opt/httpd/conf/httpd.conf
+    $ sudo sed -i 's/DirectoryIndex index.html/DirectoryIndex index.php/g' /opt/httpd/conf/httpd.conf
