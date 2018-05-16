@@ -144,6 +144,5 @@ This assumes the bare metal Ubuntu 16.04 Xen environment is already setup.
     $ sudo ./configure --with-apxs2=/opt/httpd/bin/apxs --with-mysql
     $ sudo make
     $ sudo make install
-    ### ? RUN cp php.ini-development /usr/local/lib/php.ini
     $ sudo sed -i '1i<FilesMatch "\.ph(p[2-6]?|tml)$">\n    SetHandler application/x-httpd-php\n</FilesMatch>' /opt/httpd/conf/httpd.conf
     $ sudo sed -i 's/DirectoryIndex index.html/DirectoryIndex index.php/g' /opt/httpd/conf/httpd.conf
