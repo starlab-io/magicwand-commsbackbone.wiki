@@ -151,7 +151,6 @@
     $ sudo vi /etc/apache2/ports.conf
     Listen 0.0.0.0:80
     Listen 0.0.0.0:443
-    Listen 0.0.0.0:443
 
     # build and load mwcomms driver on PVM
     $ cd ~/protvm/kernel/mwcomms
