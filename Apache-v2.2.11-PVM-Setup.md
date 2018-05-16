@@ -47,6 +47,25 @@ This assumes the bare metal Ubuntu 16.04 Xen environment is already setup.
         $ tar -zxvf httpd-2.2.11.tar.gz -C src
         $ cd src/httpd-2.2.11
         $ ./configure --prefix=/opt/httpd/ --with-included-apr
+        $ make
+        $ make install
+
+        # add ld preload directive to apache
+        $ vi /opt/httpd/bin/envvars
+        export LD_PRELOAD=/home/pvm/protvm/user/wrapper/tcp_ip_wrapper.so
+
+        # disable ipv6
+        $ sudo vi /opt/httpd/conf/httpd.conf
+        Listen 0.0.0.0:80
+        Listen 0.0.0.0:443
+
+        # set apache server hostname
+        $ sudo vi /opt/httpd/conf/httpd.conf
+        ServerName xd3-pvm
+
+        # disable sendfile
+        $ sudo vi /opt/httpd/conf/httpd.conf
+        EnableSendfile off
 
         # drop the PVM guest console
         $ Ctrl-]
