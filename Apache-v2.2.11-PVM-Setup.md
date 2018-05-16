@@ -146,3 +146,11 @@ This assumes the bare metal Ubuntu 16.04 Xen environment is already setup.
     $ sudo make install
     $ sudo sed -i '1i<FilesMatch "\.ph(p[2-6]?|tml)$">\n    SetHandler application/x-httpd-php\n</FilesMatch>' /opt/httpd/conf/httpd.conf
     $ sudo sed -i 's/DirectoryIndex index.html/DirectoryIndex index.php/g' /opt/httpd/conf/httpd.conf
+    $ sudo /opt/httpd/bin/apachectl start
+
+### Test setup is working on Dom0
+    # navigate to INS IP, should see default Apache webpage
+    $ firefox --new-tab http://xd3-pvm/info.php
+
+### Wordpress setup
+
