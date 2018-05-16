@@ -137,7 +137,7 @@ This assumes the bare metal Ubuntu 16.04 Xen environment is already setup.
 ### PHP setup
     $ sudo /opt/httpd/bin/apachectl stop
     $ sudo apt-get install libxml2-dev -y
-    $ cd $HOME ; mkdir php ; cd php
+    $ mkdir -p $HOME/code ; cd $HOME/code
     $ wget https://php.net/get/php-5.5.38.tar.gz/from/this/mirror -O php-5.5.38.tar.gz
     $ tar -xvf php-5.5.38.tar.gz
     $ php-5.5.38
@@ -153,4 +153,29 @@ This assumes the bare metal Ubuntu 16.04 Xen environment is already setup.
     $ firefox --new-tab http://xd3-pvm/info.php
 
 ### Wordpress setup
+    $ sudo /opt/httpd/bin/apachectl stop
+    $ sudo apt-get install curl
+    $ mkdir -p $HOME/code ; cd $HOME/code
+    $ curl -o wordpress.tar.gz -fSL "https://wordpress.org/wordpress-4.7.3.tar.gz"
+    $ sudo tar -xzf wordpress.tar.gz -C /usr/src/
+    $ sudo chown -R www-data:www-data /usr/src/wordpress
+    $ 
 
+### MySQL setup
+    $ mkdir -p $HOME/code ; cd $HOME
+    $ git clone git@github.com:twosixlabs/magicwand-appinstrumentation.git
+    $ cp magicwand-appinstrumentation/suts/apache-wp/config/install-mysql.sh $HOME/code/
+    $ cp magicwand-appinstrumentation/suts/apache-wp/content/mw-wordpress.sql $HOME/code/
+    $ cp magicwand-appinstrumentation/suts/xray-apache-wp/config/slipstream-hostname-xray.py $HOME/code/
+    $ cd $HOME/code
+    $ sudo ./install-mysql.sh
+
+
+
+
+# RUN find / -name index.html
+
+#different httpd install dir than Pinned SUT
+RUN rm /opt/httpd/htdocs/index.htm*
+RUN cp -R /usr/src/wordpress/* /opt/httpd/htdocs
+ADD config/wp-config.php /opt/httpd/htdocs/
