@@ -41,31 +41,6 @@ This assumes the bare metal Ubuntu 16.04 Xen environment is already setup.
         # change hostname in /etc/hostname and /etc/hosts to "xd3-pvm"
         $ sudo shutdown -r now
 
-        # install and configure apache v2.2.11
-        $ mkdir -p /opt/httpd/src ; cd /opt/httpd
-        $ wget http://archive.apache.org/dist/httpd/httpd-2.2.11.tar.gz
-        $ tar -zxvf httpd-2.2.11.tar.gz -C src
-        $ cd src/httpd-2.2.11
-        $ ./configure --prefix=/opt/httpd/ --with-included-apr
-        $ make
-        $ make install
-
-        # add ld preload directive to apache
-        $ vi /opt/httpd/bin/envvars
-        export LD_PRELOAD=/home/pvm/protvm/user/wrapper/tcp_ip_wrapper.so
-
-        # disable ipv6
-        $ sudo vi /opt/httpd/conf/httpd.conf
-        Listen 0.0.0.0:80
-        Listen 0.0.0.0:443
-
-        # set apache server hostname
-        $ sudo vi /opt/httpd/conf/httpd.conf
-        ServerName xd3-pvm
-
-        # disable sendfile
-        $ sudo vi /opt/httpd/conf/httpd.conf
-        EnableSendfile off
 
         # drop the PVM guest console
         $ Ctrl-]
@@ -108,18 +83,35 @@ This assumes the bare metal Ubuntu 16.04 Xen environment is already setup.
 ### Setup PVM
     $ ssh $PVM_USER@$PVM_IP
 
+    # install and configure apache v2.2.11
+    $ mkdir -p /opt/httpd/src ; cd /opt/httpd
+    $ wget http://archive.apache.org/dist/httpd/httpd-2.2.11.tar.gz
+    $ tar -zxvf httpd-2.2.11.tar.gz -C src
+    $ cd src/httpd-2.2.11
+    $ ./configure --prefix=/opt/httpd/ --with-included-apr
+    $ make
+    $ make install
+
+    # add ld preload directive to apache
+    $ vi /opt/httpd/bin/envvars
+    export LD_PRELOAD=/home/pvm/protvm/user/wrapper/tcp_ip_wrapper.so
+
+    # disable ipv6
+    $ sudo vi /opt/httpd/conf/httpd.conf
+    Listen 0.0.0.0:80
+    Listen 0.0.0.0:443
+
+    # set apache server hostname
+    $ sudo vi /opt/httpd/conf/httpd.conf
+    ServerName xd3-pvm
+
+    # disable sendfile
+    $ sudo vi /opt/httpd/conf/httpd.conf
+    EnableSendfile off
+
     # build shim
     $ cd ~/protvm/user/wrapper
     $ make clean ; make
-
-    # add ld preload directive to apache2
-    $ sudo vi /etc/apache2/envvars
-    export LD_PRELOAD=/home/pvm/protvm/user/wrapper/tcp_ip_wrapper.so
-
-    # disable ipv6 in apache2(add '0.0.0.0:' to each port listed)
-    $ sudo vi /etc/apache2/ports.conf
-    Listen 0.0.0.0:80
-    Listen 0.0.0.0:443
 
     # build and load mwcomms driver on PVM
     $ cd ~/protvm/kernel/mwcomms
@@ -127,10 +119,6 @@ This assumes the bare metal Ubuntu 16.04 Xen environment is already setup.
 
     # load driver
     $ sudo ./load.sh
-
-    # setup Apache2 modules
-    $ sudo a2dismod mpm_event
-    $ sudo a2enmod mpm_prefork
 
 ### Build and start INS on Dom0
     # ensure any previous INS instance has been destroyed
