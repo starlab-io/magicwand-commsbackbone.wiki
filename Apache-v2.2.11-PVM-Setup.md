@@ -41,7 +41,7 @@ This assumes the bare metal Ubuntu 16.04 Xen environment is already setup.
         # change hostname in /etc/hostname and /etc/hosts to "xd3-pvm"
         $ sudo shutdown -r now
 
-        # install apache v2.2.11
+        # install and configure apache v2.2.11
         $ mkdir -p /opt/httpd/src ; cd /opt/httpd
         $ wget http://archive.apache.org/dist/httpd/httpd-2.2.11.tar.gz
         $ tar -zxvf httpd-2.2.11.tar.gz -C src
