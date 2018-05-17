@@ -166,7 +166,6 @@ This assumes the bare metal Ubuntu 16.04 Xen environment is already setup.
     $ curl -o wordpress.tar.gz -fSL "https://wordpress.org/wordpress-4.7.3.tar.gz"
     $ sudo tar -xzf wordpress.tar.gz -C /usr/src/
     $ sudo chown -R www-data:www-data /usr/src/wordpress
-    $ 
 
 ### MySQL setup
     $ mkdir -p $HOME/code ; cd $HOME
@@ -178,11 +177,8 @@ This assumes the bare metal Ubuntu 16.04 Xen environment is already setup.
     $ sudo ./install-mysql.sh
 
 
-
-
-# RUN find / -name index.html
-
-#different httpd install dir than Pinned SUT
-RUN rm /opt/httpd/htdocs/index.htm*
-RUN cp -R /usr/src/wordpress/* /opt/httpd/htdocs
-ADD config/wp-config.php /opt/httpd/htdocs/
+    # RUN find / -name index.html
+    #different httpd install dir than Pinned SUT
+    RUN rm /opt/httpd/htdocs/index.htm*
+    RUN cp -R /usr/src/wordpress/* /opt/httpd/htdocs
+    ADD config/wp-config.php /opt/httpd/htdocs/
