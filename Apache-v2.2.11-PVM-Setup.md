@@ -172,13 +172,12 @@ This assumes the bare metal Ubuntu 16.04 Xen environment is already setup.
     $ cp magicwand-appinstrumentation/suts/apache-wp/content/mw-wordpress.sql $HOME/code/
     $ cp magicwand-appinstrumentation/suts/xray-apache-wp/config/slipstream-hostname-xray.py $HOME/code/
     $ cd $HOME/code
+    $ sed -i "s/localhost/`hostname`/g" mw-wordpress.sql
+    $ sudo cp magicwand-appinstrumentation/suts/apache-wp/config/wp-config.php /opt/httpd/htdocs/
+    $ sudo sed -i "s/{{WORDPRESS_HOSTNAME}}/`hostname`/g" /opt/httpd/htdocs/wp-config.php
+    $ sudo sed -i "s/localhost/`hostname`/" /opt/httpd/htdocs/wp-config.php
     $ sudo ./install-mysql.sh
     $ sudo rm /opt/httpd/htdocs/index.htm*
     $ sudo cp -R /usr/src/wordpress/* /opt/httpd/htdocs
-    $ sudo cp magicwand-appinstrumentation/suts/apache-wp/config/wp-config.php /opt/httpd/htdocs/
-    $ sudo sed -i "s/{{WORDPRESS_HOSTNAME}}/`hostname`/" /opt/httpd/htdocs/wp-config.php
-
-/usr/bin/mysqld_safe --user=mysql
-
 
     $ sudo /opt/httpd/bin/apachectl start
