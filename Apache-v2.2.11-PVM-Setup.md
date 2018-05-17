@@ -82,7 +82,7 @@ This assumes the bare metal Ubuntu 16.04 Xen environment is already setup.
     $ dbgrebuildrump
 
 ### Setup PVM
-    $ ssh $PVM_USER@$PVM_IP
+    $ ssh root@$PVM_IP
 
     # install and configure apache v2.2.11
     $ mkdir -p /opt/httpd/src ; cd /opt/httpd
