@@ -147,7 +147,7 @@ This assumes the bare metal Ubuntu 16.04 Xen environment is already setup.
     $ mkdir -p $HOME/code ; cd $HOME/code
     $ wget https://php.net/get/php-5.5.38.tar.gz/from/this/mirror -O php-5.5.38.tar.gz
     $ tar -xvf php-5.5.38.tar.gz
-    $ php-5.5.38
+    $ cd php-5.5.38
     $ sudo ./configure --with-apxs2=/opt/httpd/bin/apxs --with-mysql
     $ sudo make
     $ sudo make install
