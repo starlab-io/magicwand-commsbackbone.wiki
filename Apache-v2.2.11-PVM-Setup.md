@@ -138,7 +138,7 @@ This assumes the bare metal Ubuntu 16.04 Xen environment is already setup.
 
 ### Test setup is working on Dom0
     # navigate to INS IP, should see default Apache webpage
-    $ firefox --new-tab $RUMP_IP
+    $ firefox --new-tab xd3-pvm
 
 ### PHP setup on PVM
     $ ssh $PVM_USER@$PVM_IP
