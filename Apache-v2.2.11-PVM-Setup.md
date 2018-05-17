@@ -38,6 +38,8 @@ This assumes the bare metal Ubuntu 16.04 Xen environment is already setup.
         # obtain the PVM guest IP address and gateway
         $ ip addr show eth0 | grep 'inet '   # this is the PVM_IP
 
+        # edit the /etc/motd with configuration details
+
         # change hostname in /etc/hostname and /etc/hosts to "xd3-pvm"
         $ sudo shutdown -r now
 
