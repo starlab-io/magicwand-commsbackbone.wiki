@@ -40,6 +40,11 @@ This assumes the bare metal Ubuntu 16.04 Xen environment is already setup.
 
         # edit the /etc/motd with configuration details
 
+        # enable root login with ssh
+        # edit /etc/ssh/sshd_config
+        # change "PermitRootLogin prohibit-password" to "PermitRootLogin yes"
+        $ systemctl restart sshd
+
         # change hostname in /etc/hostname and /etc/hosts to "xd3-pvm"
         $ shutdown -r now
 
