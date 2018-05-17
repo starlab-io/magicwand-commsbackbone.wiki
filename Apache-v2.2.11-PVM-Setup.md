@@ -32,8 +32,8 @@ This assumes the bare metal Ubuntu 16.04 Xen environment is already setup.
         $ usermod -aG sudo pvm
 
         # install additional software
-        $ apt-get update ; apt-get dist-upgrade
-        $ apt-get install make gcc wget linux-headers-$(uname -r)
+        $ apt-get update ; apt-get dist-upgrade -y
+        $ apt-get install make gcc wget linux-headers-$(uname -r) -y
 
         # obtain the PVM guest IP address and gateway
         $ ip addr show eth0 | grep 'inet '   # this is the PVM_IP
