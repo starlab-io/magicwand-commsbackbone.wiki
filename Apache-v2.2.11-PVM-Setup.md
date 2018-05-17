@@ -33,7 +33,7 @@ This assumes the bare metal Ubuntu 16.04 Xen environment is already setup.
 
         # install additional software
         $ apt-get update ; apt-get dist-upgrade -y
-        $ apt-get install make gcc wget apache2-dev linux-headers-$(uname -r) -y
+        $ apt-get install make gcc wget apache2-dev curl linux-headers-$(uname -r) -y
 
         # obtain the PVM guest IP address and gateway
         $ ip addr show eth0 | grep 'inet '   # this is the PVM_IP
@@ -162,7 +162,6 @@ This assumes the bare metal Ubuntu 16.04 Xen environment is already setup.
 
 ### Wordpress setup on PVM
     $ sudo /opt/httpd/bin/apachectl stop
-    $ sudo apt-get install curl
     $ mkdir -p $HOME/code ; cd $HOME/code
     $ curl -o wordpress.tar.gz -fSL "https://wordpress.org/wordpress-4.7.3.tar.gz"
     $ sudo tar -xzf wordpress.tar.gz -C /usr/src/
