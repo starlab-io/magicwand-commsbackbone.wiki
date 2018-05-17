@@ -87,19 +87,18 @@ This assumes the bare metal Ubuntu 16.04 Xen environment is already setup.
     $ dbgrebuildrump
 
 ### Setup PVM
-    $ ssh root@$PVM_IP
+    $ ssh $PVM_USER@$PVM_IP
 
     # install and configure apache v2.2.11
-    $ mkdir -p /opt/httpd/src ; cd /opt/httpd
+    $ sudo mkdir -p /opt/httpd/src ; cd /opt/httpd
     $ wget http://archive.apache.org/dist/httpd/httpd-2.2.11.tar.gz
-    $ tar -zxvf httpd-2.2.11.tar.gz -C src
+    $ sudo tar -zxvf httpd-2.2.11.tar.gz -C src
     $ cd src/httpd-2.2.11
-    $ ./configure --prefix=/opt/httpd/ --with-included-apr
-    $ make
-    $ make install
+    $ sudo ./configure --prefix=/opt/httpd/ --with-included-apr
+    $ sudo make ; sudo make install
 
     # add ld preload directive to apache
-    $ vi /opt/httpd/bin/envvars
+    $ sudo vi /opt/httpd/bin/envvars
     export LD_PRELOAD=/home/pvm/protvm/user/wrapper/tcp_ip_wrapper.so
 
     # disable ipv6
@@ -141,7 +140,8 @@ This assumes the bare metal Ubuntu 16.04 Xen environment is already setup.
     # navigate to INS IP, should see default Apache webpage
     $ firefox --new-tab $RUMP_IP
 
-### PHP setup
+### PHP setup on PVM
+    $ ssh $PVM_USER@$PVM_IP
     $ sudo /opt/httpd/bin/apachectl stop
     $ sudo apt-get install libxml2-dev -y
     $ mkdir -p $HOME/code ; cd $HOME/code
@@ -159,7 +159,7 @@ This assumes the bare metal Ubuntu 16.04 Xen environment is already setup.
     # navigate to INS IP, should see default Apache webpage
     $ firefox --new-tab http://xd3-pvm/info.php
 
-### Wordpress setup
+### Wordpress setup on PVM
     $ sudo /opt/httpd/bin/apachectl stop
     $ sudo apt-get install curl
     $ mkdir -p $HOME/code ; cd $HOME/code
