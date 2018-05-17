@@ -41,7 +41,7 @@ This assumes the bare metal Ubuntu 16.04 Xen environment is already setup.
         # edit the /etc/motd with configuration details
 
         # change hostname in /etc/hostname and /etc/hosts to "xd3-pvm"
-        $ sudo shutdown -r now
+        $ shutdown -r now
 
         # drop the PVM guest console
         $ Ctrl-]
