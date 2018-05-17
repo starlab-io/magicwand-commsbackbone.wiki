@@ -166,19 +166,13 @@ This assumes the bare metal Ubuntu 16.04 Xen environment is already setup.
     $ curl -o wordpress.tar.gz -fSL "https://wordpress.org/wordpress-4.7.3.tar.gz"
     $ sudo tar -xzf wordpress.tar.gz -C /usr/src/
     $ sudo chown -R www-data:www-data /usr/src/wordpress
-
-### MySQL setup
-    $ mkdir -p $HOME/code ; cd $HOME
+    $ cd $HOME
     $ git clone git@github.com:twosixlabs/magicwand-appinstrumentation.git
     $ cp magicwand-appinstrumentation/suts/apache-wp/config/install-mysql.sh $HOME/code/
     $ cp magicwand-appinstrumentation/suts/apache-wp/content/mw-wordpress.sql $HOME/code/
     $ cp magicwand-appinstrumentation/suts/xray-apache-wp/config/slipstream-hostname-xray.py $HOME/code/
     $ cd $HOME/code
     $ sudo ./install-mysql.sh
-
-
-    # RUN find / -name index.html
-    #different httpd install dir than Pinned SUT
-    RUN rm /opt/httpd/htdocs/index.htm*
-    RUN cp -R /usr/src/wordpress/* /opt/httpd/htdocs
-    ADD config/wp-config.php /opt/httpd/htdocs/
+    $ sudo rm /opt/httpd/htdocs/index.htm*
+    $ sudo cp -R /usr/src/wordpress/* /opt/httpd/htdocs
+    $ sudo cp magicwand-appinstrumentation/suts/apache-wp/config/wp-config.php /opt/httpd/htdocs/
