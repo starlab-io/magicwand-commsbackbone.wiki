@@ -176,3 +176,5 @@ This assumes the bare metal Ubuntu 16.04 Xen environment is already setup.
     $ sudo rm /opt/httpd/htdocs/index.htm*
     $ sudo cp -R /usr/src/wordpress/* /opt/httpd/htdocs
     $ sudo cp magicwand-appinstrumentation/suts/apache-wp/config/wp-config.php /opt/httpd/htdocs/
+    $ sudo sed -i "s/{{WORDPRESS_HOSTNAME}}/`hostname`/" /opt/httpd/htdocs/wp-config.php
+    $ sudo /opt/httpd/bin/apachectl start
