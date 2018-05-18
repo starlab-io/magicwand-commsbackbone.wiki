@@ -222,3 +222,15 @@
     $ cd ; rm -rf common exports protvm util
 
 ### continue with full setup
+
+****
+
+# Docker Container Setup in Local Environment
+
+In Home Directory:
+```
+mkdir ins-production
+cd ins-production
+git clone git@github.com:twosixlabs/magicwand.git
+git@github.com:twosixlabs/magicwand-appinstrumentation.git
+git@github.com:twosixlabs/magicwand-commsbackbone.git
