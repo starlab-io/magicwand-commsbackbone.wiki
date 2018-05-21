@@ -9,7 +9,7 @@ This page provides a three month, moving window project plan and is updated on t
 
 ### Milestone: Integration - Single INS
 Single INS software stack running on DMZ system with TwoSixLabs software stack enabled.
-* **State:** In Progress
+* **State:** In Progress (waiting on TwoSixLabs verification)
 * **Priority:** High
 * **Completion:** StarLab test plan passes and TwoSixLab test plan passes
 * [Tasks/Schedule/Status](https://github.com/twosixlabs/magicwand-commsbackbone/milestone/4)
