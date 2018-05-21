@@ -133,7 +133,6 @@ This assumes the bare metal Ubuntu 16.04 Xen environment is already setup.
     $ sudo cp -R /usr/src/wordpress/* /opt/httpd/htdocs
 
     # setup PHP
-    $ mkdir -p $HOME/code ; cd $HOME/code
     $ wget https://php.net/get/php-5.5.38.tar.gz/from/this/mirror -O php-5.5.38.tar.gz
     $ tar -xvf php-5.5.38.tar.gz
     $ cd php-5.5.38
