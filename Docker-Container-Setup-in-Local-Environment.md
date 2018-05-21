@@ -39,6 +39,6 @@ docker load -i llvm-xray-apache-wp.tar
 ```
 
 ```
-ins-production/magicwand-appinstrumentation/suts/xray-apache-wp
+cd ~/ins-production/magicwand-appinstrumentation/suts/xray-apache-wp
 sudo ./build.sh
 ````
