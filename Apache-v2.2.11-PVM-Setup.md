@@ -114,6 +114,42 @@ This assumes the bare metal Ubuntu 16.04 Xen environment is already setup.
     $ sudo vi /opt/httpd/conf/httpd.conf
     EnableSendfile off
 
+    # setup Wordpress and MySQL
+    $ sudo /opt/httpd/bin/apachectl stop
+    $ mkdir -p $HOME/code ; cd $HOME/code
+    $ curl -o wordpress.tar.gz -fSL "https://wordpress.org/wordpress-4.7.3.tar.gz"
+    $ sudo tar -xzf wordpress.tar.gz -C /usr/src/
+    $ sudo chown -R www-data:www-data /usr/src/wordpress
+    $ cd $HOME
+    $ git clone git@github.com:twosixlabs/magicwand-appinstrumentation.git
+    $ cp magicwand-appinstrumentation/suts/apache-wp/config/install-mysql.sh $HOME/code/
+    $ cp magicwand-appinstrumentation/suts/apache-wp/content/mw-wordpress.sql $HOME/code/
+    $ cp magicwand-appinstrumentation/suts/xray-apache-wp/config/slipstream-hostname-xray.py $HOME/code/
+    $ sudo cp magicwand-appinstrumentation/suts/apache-wp/config/wp-config.php /opt/httpd/htdocs/
+    $ cd $HOME/code
+    $ sed -i "s/localhost/`hostname`/g" mw-wordpress.sql
+    $ sudo sed -i "s/{{WORDPRESS_HOSTNAME}}/`hostname`/g" /opt/httpd/htdocs/wp-config.php
+    $ sudo sed -i "s/localhost/`hostname`/g" /opt/httpd/htdocs/wp-config.php
+    $ sudo ./install-mysql.sh
+    $ sudo rm /opt/httpd/htdocs/index.htm*
+    $ sudo cp -R /usr/src/wordpress/* /opt/httpd/htdocs
+
+    # setup PHP
+    $ ssh $PVM_USER@$PVM_IP
+    $ sudo /opt/httpd/bin/apachectl stop
+    $ sudo apt-get install libxml2-dev -y
+    $ mkdir -p $HOME/code ; cd $HOME/code
+    $ wget https://php.net/get/php-5.5.38.tar.gz/from/this/mirror -O php-5.5.38.tar.gz
+    $ tar -xvf php-5.5.38.tar.gz
+    $ cd php-5.5.38
+    $ sudo ./configure --with-apxs2=/opt/httpd/bin/apxs --with-mysql
+    $ sudo make
+    $ sudo make install
+    $ sudo sed -i '1i<FilesMatch "\.ph(p[2-6]?|tml)$">\n    SetHandler application/x-httpd-php\n</FilesMatch>' /opt/httpd/conf/httpd.conf
+    $ sudo sed -i 's/DirectoryIndex index.html/DirectoryIndex index.php/g' /opt/httpd/conf/httpd.conf
+    $ echo "<?php phpinfo(); ?>" | sudo tee /opt/httpd/htdocs/info.php
+    $ cp php.ini-development /usr/local/lib/php.ini
+
     # build shim
     $ cd ~/protvm/user/wrapper
     $ make clean ; make
@@ -136,48 +172,6 @@ This assumes the bare metal Ubuntu 16.04 Xen environment is already setup.
     $ sudo mkdir -p /var/log/output
     $ sudo /opt/httpd/bin/apachectl start
 
-### Test setup is working on Dom0
-    # navigate to INS IP, should see default Apache webpage
+### Test setup from remote system
+    # navigate to INS IP, should see default Wordpress page
     $ firefox --new-tab xd3-pvm
-
-### PHP setup on PVM
-    $ ssh $PVM_USER@$PVM_IP
-    $ sudo /opt/httpd/bin/apachectl stop
-    $ sudo apt-get install libxml2-dev -y
-    $ mkdir -p $HOME/code ; cd $HOME/code
-    $ wget https://php.net/get/php-5.5.38.tar.gz/from/this/mirror -O php-5.5.38.tar.gz
-    $ tar -xvf php-5.5.38.tar.gz
-    $ cd php-5.5.38
-    $ sudo ./configure --with-apxs2=/opt/httpd/bin/apxs --with-mysql
-    $ sudo make
-    $ sudo make install
-    $ sudo sed -i '1i<FilesMatch "\.ph(p[2-6]?|tml)$">\n    SetHandler application/x-httpd-php\n</FilesMatch>' /opt/httpd/conf/httpd.conf
-    $ sudo sed -i 's/DirectoryIndex index.html/DirectoryIndex index.php/g' /opt/httpd/conf/httpd.conf
-    $ echo "<?php phpinfo(); ?>" | sudo tee /opt/httpd/htdocs/info.php
-    $ sudo /opt/httpd/bin/apachectl start
-
-### Test setup is working on Dom0
-    # navigate to INS IP, should see default Apache webpage
-    $ firefox --new-tab http://xd3-pvm/info.php
-
-### Wordpress setup on PVM
-    $ sudo /opt/httpd/bin/apachectl stop
-    $ mkdir -p $HOME/code ; cd $HOME/code
-    $ curl -o wordpress.tar.gz -fSL "https://wordpress.org/wordpress-4.7.3.tar.gz"
-    $ sudo tar -xzf wordpress.tar.gz -C /usr/src/
-    $ sudo chown -R www-data:www-data /usr/src/wordpress
-    $ cd $HOME
-    $ git clone git@github.com:twosixlabs/magicwand-appinstrumentation.git
-    $ cp magicwand-appinstrumentation/suts/apache-wp/config/install-mysql.sh $HOME/code/
-    $ cp magicwand-appinstrumentation/suts/apache-wp/content/mw-wordpress.sql $HOME/code/
-    $ cp magicwand-appinstrumentation/suts/xray-apache-wp/config/slipstream-hostname-xray.py $HOME/code/
-    $ sudo cp magicwand-appinstrumentation/suts/apache-wp/config/wp-config.php /opt/httpd/htdocs/
-    $ cd $HOME/code
-    $ sed -i "s/localhost/`hostname`/g" mw-wordpress.sql
-    $ sudo sed -i "s/{{WORDPRESS_HOSTNAME}}/`hostname`/g" /opt/httpd/htdocs/wp-config.php
-    $ sudo sed -i "s/localhost/`hostname`/g" /opt/httpd/htdocs/wp-config.php
-    $ sudo ./install-mysql.sh
-    $ sudo rm /opt/httpd/htdocs/index.htm*
-    $ sudo cp -R /usr/src/wordpress/* /opt/httpd/htdocs
-
-    $ sudo /opt/httpd/bin/apachectl start
