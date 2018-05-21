@@ -12,6 +12,9 @@ git clone git@github.com:twosixlabs/magicwand-commsbackbone.git
 
 See [Installing Docker from the Repository](https://docs.docker.com/engine/installation/linux/docker-ce/ubuntu/#install-using-the-repository)
 
+
+
+
 copy the images llvm-xray-apache-wp.tar  llvm-xray-base-clean.tar  llvm-xray-httpd.tar into the ins-production/magicwand-appinstrumenation/
 
 run the images-to-tar.sh script which should install all the base docker images
