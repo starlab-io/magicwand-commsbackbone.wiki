@@ -22,11 +22,16 @@ llvm-xray-apache-wp.tar
 llvm-xray-base-clean.tar  
 llvm-xray-httpd.tar
 
-And I have copied them into the /usr/local/shared directory of the twosix server on the DMZ.
-These are large files and will take a long time to copy locally.
+These files are located in the directory:
+```
+/usr/local/share/docker-images
+```
+These files will need to be copied to your local environment over the vpn which can take several hours.
 
 run the images-to-tar.sh script which should install all the base docker images
 
 ```
 docker load -i llvm-xray-httpd.tar
+docker load -i llvm-xray-base-clean.tar
+docker load -i llvm-xray-apache-wp.tar
 ```
