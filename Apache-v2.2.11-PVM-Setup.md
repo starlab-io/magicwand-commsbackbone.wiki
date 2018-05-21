@@ -33,7 +33,7 @@ This assumes the bare metal Ubuntu 16.04 Xen environment is already setup.
 
         # install additional software
         $ apt-get update ; apt-get dist-upgrade -y
-        $ apt-get install make gcc wget apache2-dev curl git linux-headers-$(uname -r) -y
+        $ apt-get install make gcc wget apache2-dev curl git libxml2-dev linux-headers-$(uname -r) -y
 
         # obtain the PVM guest IP address and gateway
         $ ip addr show eth0 | grep 'inet '   # this is the PVM_IP
@@ -133,7 +133,6 @@ This assumes the bare metal Ubuntu 16.04 Xen environment is already setup.
     $ sudo cp -R /usr/src/wordpress/* /opt/httpd/htdocs
 
     # setup PHP
-    $ sudo apt-get install libxml2-dev -y
     $ mkdir -p $HOME/code ; cd $HOME/code
     $ wget https://php.net/get/php-5.5.38.tar.gz/from/this/mirror -O php-5.5.38.tar.gz
     $ tar -xvf php-5.5.38.tar.gz
