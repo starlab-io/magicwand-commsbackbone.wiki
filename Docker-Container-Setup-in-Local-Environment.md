@@ -8,3 +8,5 @@ git clone git@github.com:twosixlabs/magicwand.git
 git clone git@github.com:twosixlabs/magicwand-appinstrumentation.git
 git clone git@github.com:twosixlabs/magicwand-commsbackbone.git
 ```
+
+copy the images llvm-xray-apache-wp.tar  llvm-xray-base-clean.tar  llvm-xray-httpd.tar into the ins-production/magicwand-appinstrumentation/docker-mgmt folder
