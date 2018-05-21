@@ -137,8 +137,7 @@ This assumes the bare metal Ubuntu 16.04 Xen environment is already setup.
     $ tar -xvf php-5.5.38.tar.gz
     $ cd php-5.5.38
     $ sudo ./configure --with-apxs2=/opt/httpd/bin/apxs --with-mysql
-    $ sudo make
-    $ sudo make install
+    $ sudo make ; sudo make install
     $ sudo sed -i '1i<FilesMatch "\.ph(p[2-6]?|tml)$">\n    SetHandler application/x-httpd-php\n</FilesMatch>' /opt/httpd/conf/httpd.conf
     $ sudo sed -i 's/DirectoryIndex index.html/DirectoryIndex index.php/g' /opt/httpd/conf/httpd.conf
     $ echo "<?php phpinfo(); ?>" | sudo tee /opt/httpd/htdocs/info.php
