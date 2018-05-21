@@ -13,6 +13,10 @@ git clone git@github.com:twosixlabs/magicwand-commsbackbone.git
 
 See [Installing Docker from the Repository](https://docs.docker.com/engine/installation/linux/docker-ce/ubuntu/#install-using-the-repository)
 
+# WARNING:
+you will need at LEAST 50GB of space on the PVM to install the containers, if you need to resize your disk image, instructions can be found here: 
+https://superuser.com/questions/693158/can-i-expand-the-size-of-a-file-based-disk-image
+
 ***
 
 ## The Docker Images
