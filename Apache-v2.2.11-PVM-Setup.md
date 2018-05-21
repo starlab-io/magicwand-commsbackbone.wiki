@@ -141,7 +141,7 @@ This assumes the bare metal Ubuntu 16.04 Xen environment is already setup.
     $ sudo sed -i '1i<FilesMatch "\.ph(p[2-6]?|tml)$">\n    SetHandler application/x-httpd-php\n</FilesMatch>' /opt/httpd/conf/httpd.conf
     $ sudo sed -i 's/DirectoryIndex index.html/DirectoryIndex index.php/g' /opt/httpd/conf/httpd.conf
     $ echo "<?php phpinfo(); ?>" | sudo tee /opt/httpd/htdocs/info.php
-    $ cp php.ini-development /usr/local/lib/php.ini
+    $ sudo cp php.ini-development /usr/local/lib/php.ini
 
     # build shim
     $ cd ~/protvm/user/wrapper
