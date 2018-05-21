@@ -17,7 +17,8 @@ See [Installing Docker from the Repository](https://docs.docker.com/engine/insta
 
 ## The Docker Images
 The Dockerfiles that build the base images stopped working due to an upstream change in the llvm code that as far as I know has not been fixed yet, so we have to manually copy prebuilt images into our server.
-# These files are:
+
+The docker image files are:
 ```
 llvm-xray-apache-wp.tar  
 llvm-xray-base-clean.tar  
