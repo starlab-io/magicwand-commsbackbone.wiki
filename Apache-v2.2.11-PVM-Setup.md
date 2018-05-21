@@ -91,7 +91,7 @@ This assumes the bare metal Ubuntu 16.04 Xen environment is already setup.
 
     # install and configure apache v2.2.11
     $ sudo mkdir -p /opt/httpd/src ; cd /opt/httpd
-    $ wget http://archive.apache.org/dist/httpd/httpd-2.2.11.tar.gz
+    $ sudo wget http://archive.apache.org/dist/httpd/httpd-2.2.11.tar.gz
     $ sudo tar -zxvf httpd-2.2.11.tar.gz -C src
     $ cd src/httpd-2.2.11
     $ sudo ./configure --prefix=/opt/httpd/ --with-included-apr
