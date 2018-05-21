@@ -15,8 +15,15 @@ See [Installing Docker from the Repository](https://docs.docker.com/engine/insta
 
 ***
 
+## The Docker Images
+The Dockerfiles that build the base images stopped working due to an upstream change in the llvm code that as far as I know has not been fixed yet, so we have to manually copy prebuilt images into our server.
+# These files are:
+llvm-xray-apache-wp.tar  
+llvm-xray-base-clean.tar  
+llvm-xray-httpd.tar
 
-copy the images llvm-xray-apache-wp.tar  llvm-xray-base-clean.tar  llvm-xray-httpd.tar into the ins-production/magicwand-appinstrumenation/
+And I have copied them into the /usr/local/shared directory of the twosix server on the DMZ.
+These are large files and will take a long time to copy locally.
 
 run the images-to-tar.sh script which should install all the base docker images
 
