@@ -60,3 +60,5 @@ docker load -i llvm-xray-apache-wp.tar
 cd ~/ins-production/magicwand-appinstrumentation/suts/xray-apache-wp
 sudo ./build.sh
 ````
+# tip
+If when trying to connect to the wordpress page you get the error "Error establishing a database connection" it might be because you need to change the "DB_HOST" value in config/wp-config.php from 'localhost' to '127.0.0.1:3306'
