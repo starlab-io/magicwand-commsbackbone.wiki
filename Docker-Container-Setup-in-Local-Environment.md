@@ -4,9 +4,16 @@ mkdir ins-production
 
 cd ins-production
 
-git clone git@github.com:twosixlabs/magicwand.git
-git clone git@github.com:twosixlabs/magicwand-appinstrumentation.git
-git clone git@github.com:twosixlabs/magicwand-commsbackbone.git
+$ git clone git@github.com:twosixlabs/magicwand.git
+$ git clone git@github.com:twosixlabs/magicwand-appinstrumentation.git
+$ git clone git@github.com:twosixlabs/magicwand-commsbackbone.git
+
+Run the following commands to prepare the repository
+$ git checkout develop
+
+$ cd magicwand-commsbackbone/util
+
+$ ./mw_prep
 ```
 ***
 # Installing Docker on the PVM
