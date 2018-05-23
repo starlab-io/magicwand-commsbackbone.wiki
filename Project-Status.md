@@ -59,7 +59,7 @@ Come up with a set of tools, scripts and documentation to allow basic Apache2 pe
 
 ### Milestone: Run Multiple Apps On The INS To Verify Robustness
 Select several other applications to testing in the mwcomms/INS environment.
-* **State:** Not Started
+* **State:** In Progress (NGINIX working)
 * **Priority:** Low
 * **Completion:** Tool/procedure to perform basic performance regression testing
 * [Tasks/Schedule/Status](https://github.com/twosixlabs/magicwand-commsbackbone/milestone/9)
