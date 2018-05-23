@@ -1,6 +1,6 @@
 ## Magicwand Project Plan
 
-This page provides a three month, moving window project plan and is updated on the first and fifteenth day of each month. It specifies which milestones are being worked on within the plan window and the current status. Milestones are listed in priority order (highest priority first).
+This page provides a three month, moving window project plan and is updated each week. It specifies which milestones are being worked on within the plan window and the current status. Milestones are listed in priority order (highest priority first).
 * **Window:**  May/June/July 2018
 * **Resources:** Alex Speasmaker (100%), Greg Pearson (100%)
 * **End Date:** April 2019
