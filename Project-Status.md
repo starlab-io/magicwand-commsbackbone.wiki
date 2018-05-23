@@ -18,7 +18,7 @@ Single INS software stack running on DMZ system with TwoSixLabs software stack e
 ***
 
 ### Milestone: Integration - Multiple INS
-Multiple INS stack running on DMZ system with TwoSixLabs software stack enabled.
+Multiple INS instances running on DMZ system with TwoSixLabs software stack enabled.
 * **State:** Not Started
 * **Priority:** High
 * **Completion:** StarLab test plan passes and TwoSixLab test plan passes
