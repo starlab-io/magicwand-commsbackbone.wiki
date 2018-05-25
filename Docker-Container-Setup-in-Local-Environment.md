@@ -64,3 +64,9 @@ sudo ./build.sh
 If when trying to connect to the wordpress page you get the error "Error establishing a database connection" it might be because you need to change the "DB_HOST" value in config/wp-config.php from 'localhost' to '127.0.0.1:3306'
 
 also add config.json { "hostname":"wordpress_hostname" } file tingy
+
+If you get the error "Fatal error: Can't open and lock privilege tables: Got error 140 from storage engine"
+you need the aufs filesystem, working on figureing out how to enable that now
+$ sudo apt-get install \
+    linux-image-extra-$(uname -r) \
+    linux-image-extra-virtual
