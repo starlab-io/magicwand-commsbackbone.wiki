@@ -25,7 +25,7 @@ you will need at LEAST 50GB of space on the PVM to install the containers
 
 ```
 To grow the partition by 50GB
-$ dd if=/dev/zero bs=512 count=100 >> disk.img  
+$ dd if=/dev/zero bs=512M count=100 >> disk.img  
 
 Then from within the pvm:
 $ resize2fs /dev/xvda2
