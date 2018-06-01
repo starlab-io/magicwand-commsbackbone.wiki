@@ -37,16 +37,6 @@ Multiple INS instances running on DMZ system with TwoSixLabs software stack enab
 
 ***
 
-### Milestone: Instrumentation
-Provide an interface to the mwcomms driver that allows monitoring of network traffic to and from the protected application. This should include the actual code, tests and a document describing the interface.
-* **State:** In Progress
-* **Priority:** High
-* **Completion:** API document, StarLab test plan
-* [Tasks/Schedule/Status](https://github.com/twosixlabs/magicwand-commsbackbone/milestone/12)
-* [Test Plan](TBD)
-
-***
-
 ### Milestone: Mitigation - basic interface
 Provide an interface to the mwcomms / INS software stack that allows control over various mitigation techniques for LVDDOS attacks. This includes the interface, tests and documentation plus a simple mitigation action.
 * **State:** Not Started
