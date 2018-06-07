@@ -32,15 +32,15 @@ As soon as a Netflow connection is established with the mwcomms driver all prote
 
 Each "observation" message is comprised of a set of data defined by the mw_netflow_info_t structure:
 
-`* mw_base_t        base;             // signature: MW_MESSAGE_NETFLOW_INFO`
-`* mw_obs_space_t   obs;              // mw_observation_t`
-`* mw_timestamp_t   ts_session_start; // beginning of session`
-`* mw_timestamp_t   ts_curr;          // time of observation`
-`* mw_socket_fd_t   sockfd;           // Dom-0 unique socket identifier`
-`* mw_endpoint_t    pvm;              // local (PVM) endpoint info`
-`* mw_endpoint_t    remote;           // remote endpoint info`
-`* mw_bytecount_t   bytes_in;         // tot bytes received by the PVM`
-`* mw_bytecount_t   bytes_out;        // tot bytes sent by the PVM`
-`* uint64_t         extra;            // extra data: new sockfd on accept msg`
+` mw_base_t        base;             // signature: MW_MESSAGE_NETFLOW_INFO`
+` mw_obs_space_t   obs;              // mw_observation_t`
+` mw_timestamp_t   ts_session_start; // beginning of session`
+` mw_timestamp_t   ts_curr;          // time of observation`
+` mw_socket_fd_t   sockfd;           // Dom-0 unique socket identifier`
+` mw_endpoint_t    pvm;              // local (PVM) endpoint info`
+` mw_endpoint_t    remote;           // remote endpoint info`
+` mw_bytecount_t   bytes_in;         // tot bytes received by the PVM`
+` mw_bytecount_t   bytes_out;        // tot bytes sent by the PVM`
+` uint64_t         extra;            // extra data: new sockfd on accept msg`
 
 
