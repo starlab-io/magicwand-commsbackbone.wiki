@@ -43,4 +43,25 @@ Each "observation" message is comprised of a set of data defined by the mw_netfl
 * mw_bytecount_t   bytes_out;        // tot bytes sent by the PVM
 * uint64_t         extra;            // extra data: new sockfd on accept msg
 
+A Request can be sent to the mwcomms driver asking for information or for an action to be executed, these requests are defined by mt_sockfeat_name_val_t:
 
+* MtSockAttribNone
+* MtChannelTrafficMonitorOn
+* MtChannelTrafficMonitorOff
+* MtSockAttribIsOpen
+* MtSockAttribOwnerRunning
+* MtSockAttribNonblock
+* MtSockAttribReuseaddr
+* MtSockAttribReuseport
+* MtSockAttribKeepalive
+* MtSockAttribDeferAccept
+* MtSockAttribNodelay
+* MtSockAttribSndBuf
+* MtSockAttribRcvBuf
+* MtSockAttribSndTimeo
+* MtSockAttribRcvTimeo
+* MtSockAttribSndLoWat
+* MtSockAttribRcvLoWat
+* MtSockAttribError
+* MtSockAttribGlobalCongctl // Change congestion control algo, arg: see vals below
+* MtSockAttribGlobalDelackTicks // Change of delay ACK ticks: arg is signed tick differential
