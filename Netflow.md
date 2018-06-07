@@ -19,22 +19,29 @@ magicwand-commsbackbone/protvm/kernel/mwcomms/mwcomms-netflow.c
 magicwand-commsbackbone/protvm/kernel/mwcomms/mwcomms-socket.c
 
 ### Traffic Information
-As soon as a Netflow connection is established with the mwcomms driver all protected application traffic monitoring data will be sent to the monitoring application in real time. Multiple connections can be established and traffic data will be sent to every connection client. Traffic is broken into chunks equivalent to syscalls:
+As soon as a Netflow connection is established with the mwcomms driver all protected application traffic monitoring data is sent to the monitoring application in real time. Multiple connections can be established and traffic data will be sent to every connection client. Traffic is broken into chunks equivalent to syscalls (called observations in the code) and defined by mw_observation_t:
 
-* MtResponseSocketCreate
-* MtResponseSocketShutdown
-* MtResponseSocketClose
-* MtResponseSocketConnect
-* MtResponseSocketBind
-* MtResponseSocketListen
-* MtResponseSocketAccept
-* MtResponseSocketSend
-* MtResponseSocketRecv
-* MtResponseSocketRecvFrom
-* MtResponseSocketGetName
-* MtResponseSocketGetPeer
-* MtResponseSocketAttrib
-* MtResponsePollsetQuery
+* MwObservationNone    = 0
+* MwObservationCreate  = 1
+* MwObservationBind    = 2
+* MwObservationAccept  = 3
+* MwObservationConnect = 4
+* MwObservationRecv    = 5
+* MwObservationSend    = 6
+* MwObservationClose   = 7
+
+Each "observation" message is comprised of a set of data defined by the mw_netflow_info_t structure:
+
+* mw_base_t        base;             // signature: MW_MESSAGE_NETFLOW_INFO
+* mw_obs_space_t   obs;              // mw_observation_t
+* mw_timestamp_t   ts_session_start; // beginning of session
+* mw_timestamp_t   ts_curr;          // time of observation
+* mw_socket_fd_t   sockfd;           // Dom-0 unique socket identifier
+* mw_endpoint_t    pvm;              // local (PVM) endpoint info
+* mw_endpoint_t    remote;           // remote endpoint info
+* mw_bytecount_t   bytes_in;         // tot bytes received by the PVM
+* mw_bytecount_t   bytes_out;        // tot bytes sent by the PVM
+* uint64_t         extra;            // extra data: new sockfd on accept msg
 
 
 
