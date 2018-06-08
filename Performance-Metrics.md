@@ -1,7 +1,9 @@
 ## Apache Bench Results
-### Apache With no INS and no concurrency (Serialized Requests)
+### AB Running for 30 Seconds (Serialized Requests)
 [[images/performance_metrics/raw_1_c.png]]<BR>
-### Apache With INS and no concurrency (Serialized Requests)
+This graph shows the AB results of running
+
+### AB Running for 30 Seconds (Serialized Requests)
 [[images/performance_metrics/rump_1_c.png]]<BR>
 
 Current (11-17-16) performance metrics based on multiple-write stress test. Plot shows degregation in third bar.
