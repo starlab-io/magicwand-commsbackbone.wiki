@@ -1,3 +1,9 @@
+## Apache Bench Results
+### Apache With no INS and no concurrency (Serialized Requests)
+[[images/performance_metrics/raw_1_c.png]]<BR>
+### Apache With INS and no concurrency (Serialized Requests)
+[[images/performance_metrics/rump_1_c.png]]<BR>
+
 Current (11-17-16) performance metrics based on multiple-write stress test. Plot shows degregation in third bar.
 [[images/performance_metrics/mark_ratios.png]]
 
@@ -53,7 +59,3 @@ Test was conducted over the network, through the INS.
 
 Results for apache bench being run with concurrency level one for 30 seconds:
 
-#Raw
-[[images/performance_metrics/raw_1_c.png]]<BR>
-#Rump
-[[images/performance_metrics/rump_1_c.png]]<BR>
