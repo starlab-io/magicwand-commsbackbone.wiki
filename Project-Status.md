@@ -1,7 +1,7 @@
 ## Magicwand Project Plan
 
 This page provides a three month, moving window project plan and is updated each week. It specifies which milestones are being worked on within the plan window and the current status. Milestones are listed in priority order (highest priority first).
-* **Window:**  May/June/July 2018
+* **Window:**  June/July/August 2018
 * **Resources:** Alex Speasmaker (100%), Greg Pearson (100%)
 * **End Date:** April 2019
 
@@ -16,6 +16,16 @@ Single INS software stack running on DMZ system with TwoSixLabs software stack e
 * [Test Plan](https://github.com/twosixlabs/magicwand-commsbackbone/wiki/Test-Plan#base-integration---single-ins)
 
 ***
+### Milestone: Instrumentation - basic monitoring, request and response
+Provide an interface to the mwcomms driver that allows monitoring of network traffic to and from the protected application along with support for sending requests and receiving responses. This is the interface the analysis engine will use.
+* **State:** In Progress
+* **Priority:** High
+* **Completion:** TBD
+* [Tasks/Schedule/Status](https://github.com/twosixlabs/magicwand-commsbackbone/milestone/12)
+* [Test Plan](https://github.com/twosixlabs/magicwand-commsbackbone/wiki/Test-Plan#TBD)
+
+***
+
 
 ### Milestone: Integration - Multiple INS
 Multiple INS instances running on DMZ system with TwoSixLabs software stack enabled.
@@ -24,16 +34,6 @@ Multiple INS instances running on DMZ system with TwoSixLabs software stack enab
 * **Completion:** StarLab test plan passes and TwoSixLab test plan passes
 * [Tasks/Schedule/Status](https://github.com/twosixlabs/magicwand-commsbackbone/milestone/3)
 * [Test Plan](https://github.com/twosixlabs/magicwand-commsbackbone/wiki/Test-Plan#base-integration---multiple-ins)
-
-***
-
-### Milestone: Instrumentation
-Provide an interface to the mwcomms driver that allows monitoring of network traffic to and from the protected application. This should include the actual code, tests and a document describing the interface.
-* **State:** In Progress
-* **Priority:** High
-* **Completion:** API document, StarLab test plan
-* [Tasks/Schedule/Status](https://github.com/twosixlabs/magicwand-commsbackbone/milestone/12)
-* [Test Plan](TBD)
 
 ***
 
