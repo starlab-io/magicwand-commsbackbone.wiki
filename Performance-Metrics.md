@@ -54,6 +54,6 @@ Test was conducted over the network, through the INS.
 Results for apache bench being run with concurrency level one for 30 seconds:
 
 #Raw
-[[images/raw_1_c.png]]<BR>
+[[images/performance_metrics/raw_1_c.png]]<BR>
 #Rump
-[[images/rump_1_c.png]]<BR>
+[[images/performance_metrics/rump_1_c.png]]<BR>
