@@ -1,3 +1,23 @@
+
+Current ab time distribution with no concurrency:
+
+Percentage of requests served within a certain time:
+
+| Percentage | Time (ms) <br> INS | Time (ms) <br> non INS |
+| ---------- | ------------------ | -----------------------|
+| 50%        | 60                 | 1                      |
+| 66%        | 60                 | 1                      |
+| 75%        | 60                 | 1                      |
+| 80%        | 61                 | 2                      |
+| 90%        | 61                 | 2                      |
+| 95%        | 61                 | 2                      |
+| 98%        | 61                 | 2                      |
+| 99%        | 61                 | 2                      |
+| 100%       | 1061               | 3                      |
+
+
+
+
 ## Apache Bench Results
 ### AB Running for 30 Seconds (Serialized Requests)
 [[images/performance_metrics/raw_1_c.png]]<BR>
