@@ -1,5 +1,5 @@
 
-Current ab time distribution with no concurrency:
+Current ab time distribution with no concurrency( baseline ):
 
 Percentage of requests served within a certain time:
 
@@ -19,11 +19,11 @@ Percentage of requests served within a certain time:
 
 
 ## Apache Bench Results
-### AB Running for 30 Seconds (Serialized Requests)
+### AB Running for 30 Seconds no concurrency ( non- ins )
 [[images/performance_metrics/raw_1_c.png]]<BR>
 This graph shows the AB results of running
 
-### AB Running for 30 Seconds (Serialized Requests)
+### AB Running for 30 Seconds no concurrency ( ins )
 [[images/performance_metrics/rump_1_c.png]]<BR>
 
 Current (11-17-16) performance metrics based on multiple-write stress test. Plot shows degregation in third bar.
