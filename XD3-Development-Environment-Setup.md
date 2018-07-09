@@ -140,12 +140,12 @@
     $ ssh $PVM_USER@$PVM_IP
 
     # build shim
-    $ cd ~/protvm/user/wrapper
+    $ cd ~/ins-production/magicwand-commsbackbone/protvm/user/wrapper
     $ make clean ; make
 
     # add ld preload directive to apache2
     $ sudo vi /etc/apache2/envvars
-    export LD_PRELOAD=/home/pvm/protvm/user/wrapper/tcp_ip_wrapper.so
+    export LD_PRELOAD=/home/pvm/ins-production/magicwand-commsbackbone/protvm/user/wrapper/tcp_ip_wrapper.so
 
     # disable ipv6 in apache2(add '0.0.0.0:' to each port listed)
     $ sudo vi /etc/apache2/ports.conf
@@ -153,7 +153,7 @@
     Listen 0.0.0.0:443
 
     # build and load mwcomms driver on PVM
-    $ cd ~/protvm/kernel/mwcomms
+    $ cd ~/ins-production/magicwand-commsbackbone/protvm/kernel/mwcomms
     $ make clean ; make
 
     # load driver
@@ -192,7 +192,7 @@
 
 ### PVM
     $ ssh $PVM_USER@$PVM_IP
-    $ cd ~/protvm/kernel/mwcomms
+    $ cd ~/ins-production/magicwand-commsbackbone/protvm/kernel/mwcomms
     $ sudo ./load.sh
 
 ### Dom0
@@ -219,7 +219,7 @@
 
 ### PVM
     # cleanup existing source code
-    $ cd ; rm -rf common exports protvm util
+    $ cd ; rm -rf ins-production
 
 ### continue with full setup
 
