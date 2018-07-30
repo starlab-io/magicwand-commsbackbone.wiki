@@ -157,7 +157,7 @@
     $ make clean ; make
 
     # load driver
-    $ sudo ./load.sh
+    $ ./load.sh
 
     # setup Apache2 modules
     $ sudo a2dismod mpm_event
