@@ -1,3 +1,8 @@
+This is a graph of raw vs rump file send times (no concurrency) as of 8/20/2018
+
+[[images/performance_metrics/raw_tcp_ip_vs_tcp_ip_over_INS_8_20_2018.png]]<BR>
+
+
 Improved ab time distribution with no concurrency( after defer_accept_timout fix ):
 
 Percentage of requests served within a certain time:
