@@ -1,5 +1,21 @@
+Improved ab time distribution with no concurrency( after defer_accept_timout fix ):
 
-Current ab time distribution with no concurrency( baseline ):
+Percentage of requests served within a certain time:
+
+| Percentage | Time (ms) <br> INS | Time (ms) <br> non INS |
+| ---------- | ------------------ | -----------------------|
+| 50%        | 20                 | 1                      |
+| 66%        | 21                 | 1                      |
+| 75%        | 21                 | 1                      |
+| 80%        | 21                 | 1                      |
+| 90%        | 21                 | 1                      |
+| 95%        | 21                 | 1                      |
+| 98%        | 21                 | 1                      |
+| 99%        | 21                 | 1                      |
+| 100%       | 21                 | 3                      |
+
+
+ab time distribution with no concurrency( before defer_accept_timeout fix ):
 
 Percentage of requests served within a certain time:
 
