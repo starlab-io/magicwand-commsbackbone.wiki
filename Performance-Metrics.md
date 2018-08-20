@@ -1,3 +1,6 @@
+[[images/performance_metrics/raw_vs_rump_8_20_2018.png]]<BR>
+
+
 This is a graph of raw vs rump file send times (no concurrency) as of 8/20/2018
 
 [[images/performance_metrics/raw_tcp_ip_vs_tcp_ip_over_INS_8_20_2018.png]]<BR>
