@@ -1,5 +1,5 @@
 This graph shows how apache running within a xen pv guest inside a docker container performs with
-and without the INS.  Based on the slope of the best fit line, we can conclude that the INS adds about
+and without the INS.  Based on the slope of the linear model equation, the INS adds about
 1.6ms of overhead per level of concurrency.  The measured overhead at concurrency level 1 is 21ms.
 This data was collected using apache bench software with a sample size of 20000.
 
