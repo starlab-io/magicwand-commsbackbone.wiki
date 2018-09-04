@@ -78,5 +78,5 @@ A mitigation request is used to address a possible LVDDOS attack. The following 
 * On a different machine execute `netcat <IP> 4444` using the INS instance IP address
 * Once connected you can type any message into either netcat and it will be displayed on the other
 * In the "mw_netflow_consumer.py" window type the letter `c` which will display open sockets
-* To shutdown the netcat open socket, select the index from the list, you should see the netcat client terminate
+* To shutdown the netcat open socket, select it from the list, you should see the netcat client terminate
 * Shutdown the netcat server with Ctrl-C
