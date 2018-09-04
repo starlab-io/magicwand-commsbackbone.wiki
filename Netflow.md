@@ -72,8 +72,8 @@ A mitigation request is used to address a possible LVDDOS attack. The following 
 * An INS instance should also be running and be connected to the mwcomms driver
 * On Dom0 execute the script located in `magicwand-commsbackbone/util/mw_netflow_consumer.py`
 * On the PVM start "netcat" in server mode, put the following two lines in a file and make it executable.
-** export LD_PRELOAD=/home/pvm/ins-production/magicwand-commsbackbone/protvm/user/wrapper/tcp_ip_wrapper.so
-** netcat -l 4444
+* * `export LD_PRELOAD=/home/pvm/ins-production/magicwand-commsbackbone/protvm/user/wrapper/tcp_ip_wrapper.so`
+* * `netcat -l 4444`
 * Execute the script
 * On a different machine execute `netcat <IP> 4444` where <IP> is the INS instance IP address
 * Once connected you can type any message into either netcat and it will be displayed on the other
