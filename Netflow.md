@@ -66,3 +66,9 @@ A Request can be sent to the mwcomms driver asking for information or for an act
 * MtSockAttribGlobalDelackTicks
 
 ### Mitigation
+A mitigation request is used to address a possible LVDDOS attack. The following example illustrates how to setup "netcat" as a protected application, make a connection using another instance of "netcat" then request mwcomms to close the connection using the Netflow interface.
+
+* A PVM should be running with the mwcomms driver loaded
+* An INS instance should also be running and be connected to the mwcomms driver
+* On the PVM start "netcat" in server mode using the LD_PRELOAD directive to run as a protected application:
+``
