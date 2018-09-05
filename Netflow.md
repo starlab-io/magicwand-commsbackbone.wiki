@@ -80,3 +80,8 @@ A mitigation request is used to address a possible LVDDOS attack. The following 
 * In the "mw_netflow_consumer.py" window type the letter `c` which will display open sockets
 * To shutdown the netcat open socket, select it from the list, you should see the netcat client terminate
 * Shutdown the netcat server with Ctrl-C
+
+To test closing of a socket while data is being transferred use a syntax like the following:
+* server: `netcat -l 4444 > outfile`
+* client: `netcat <IP> 4444 < infile`
+Initiate the mitigation while the file is being transferred.
