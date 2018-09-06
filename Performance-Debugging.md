@@ -2,8 +2,9 @@ Since this is the second pass on performance I want to document how I am gatheri
 
 Our module is named mwcomms so a 
 ```
-sudo trace-cmd start -p function_graph -l :mod:mwcomms
-
+$ sudo trace-cmd record -p function_graph -l :mod:mwcomms
+```
 To view the trace buffer:
 ```
-sudo trace-cmd show
+$ sudo trace-cmd show
+```
