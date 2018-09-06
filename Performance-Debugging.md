@@ -2,7 +2,22 @@ Since this is the second pass on performance I want to document how I am gatheri
 
 Our module is named mwcomms so a 
 ```
-$ sudo trace-cmd record -p function_graph -l :mod:mwcomms
+$ sudo trace-cmd start \
+    -p function_graph \
+    -l :mod:mwcomms \
+    -n mw_xen_response_available \
+    -n mw_xen_get_next_response \
+    -n mwsocket_find_active_request_by_id \
+    -n mwsocket_postproc_no_context \
+    -n mwsocket_postproc_emit_netflow \
+    -n mw_xen_mark_response_consumed \
+    -n mw_xen_response_available \
+    -n mwsocket_destroy_active_request \
+    -n mwsocket_destroy_active_request \
+    -n mw_xen_reap_dead_ins \
+    -n mwsocket_create_active_request \
+    -n mwsocket_send_request
+
 ```
 To view the trace buffer:
 ```
@@ -11,6 +26,7 @@ $ sudo trace-cmd show
 
 sudo trace-cmd profile -l :mod:mwcomms
 
+```
 Time measurements include these symbols for easy reference:  Taken from:
 https://raw.githubusercontent.com/torvalds/linux/v4.4/Documentation/trace/ftrace.txt
 	  '$' - greater than 1 second
@@ -20,3 +36,4 @@ https://raw.githubusercontent.com/torvalds/linux/v4.4/Documentation/trace/ftrace
 	  '!' - greater than 100 microsecond
 	  '+' - greater than 10 microsecond
 	  ' ' - less than or equal to 10 microsecond.
+```
