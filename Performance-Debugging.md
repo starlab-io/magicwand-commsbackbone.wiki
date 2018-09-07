@@ -16,7 +16,17 @@ $ sudo trace-cmd start \
     -n mwsocket_destroy_active_request \
     -n mw_xen_reap_dead_ins \
     -n mwsocket_create_active_request \
-    -n mwsocket_send_request
+    -n  mw_netflow_consumer_exists \
+    -n  mwsocket_put_sockinst \
+    -n  mwsocket_get_sockinst \
+    -n  mwsocket_send_request.constprop.11 \
+    -n mw_xen_irq_event_handler \
+    -n mw_xen_get_next_request_slot \
+    -n mw_xen_release_request \
+    -n mw_xen_get_ins_from_domid \
+    -n mwsocket_event_cb
+
+$ cat trace_pipe test.txt | grep -E "[@$]|[[:space:]]\*[[:space:]]"
 
 ```
 To view the trace buffer:
