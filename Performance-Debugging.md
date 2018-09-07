@@ -33,7 +33,8 @@ in user space when this is happening.
 
 $ trace-cmd start \
     -p function_graph \
-    -g mwsocket_read
+    -g mwsocket_read \
+    -l :mod:mwcomms
 
 ```
 To view the trace buffer:
