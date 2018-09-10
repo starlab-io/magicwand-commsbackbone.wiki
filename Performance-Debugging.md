@@ -33,7 +33,7 @@ $ cat trace_pipe test.txt | grep -E "[@$]|[[:space:]]\*[[:space:]]"
 
 From this I can see that mwsocket reads are taking a long time, let me enable tracing and see what's going on
 in user space when this is happening.
-
+```
 $ trace-cmd start \
     -p function_graph \
     -g mwsocket_read \
@@ -44,8 +44,9 @@ To view the trace buffer:
 ```
 $ sudo trace-cmd show
 ```
-
-sudo trace-cmd profile -l :mod:mwcomms
+```
+$ sudo trace-cmd profile -l :mod:mwcomms
+```
 
 ```
 Time measurements include these symbols for easy reference:  Taken from:
