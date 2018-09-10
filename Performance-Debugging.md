@@ -25,8 +25,11 @@ $ sudo trace-cmd start \
     -n mw_xen_release_request \
     -n mw_xen_get_ins_from_domid \
     -n mwsocket_event_cb
-
+```
+This is a very useful command that will filter the log for only functions that took longer than 10ms to complete
+```
 $ cat trace_pipe test.txt | grep -E "[@$]|[[:space:]]\*[[:space:]]"
+```
 
 From this I can see that mwsocket reads are taking a long time, let me enable tracing and see what's going on
 in user space when this is happening.
