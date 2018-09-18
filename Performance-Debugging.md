@@ -5,8 +5,6 @@ Currently the mwcomms system as a whole, when running apache on the protected vm
 ## Findings
 mwsocket_read is taking > 1 second to return sometimes on accept calls, I am looking into this.
 
-Since this is the second pass on performance I want to document how I am gathering performance metrics, and try to learn the trace-cmd frontend for the ftrace utility in Linux.
-
 
 ## trace-cmd tutorial
 Our module is named mwcomms so a 
