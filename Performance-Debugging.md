@@ -1,9 +1,9 @@
-# Magicwand-Commsbackbone Performance Debugging
 
 Currently the mwcomms system as a whole, when running apache on the protected vm over the INS has an overhead cost that can be summarized in the linear function y = 1.7x + 21 where x is the number of concurrent requests and y is the time in milliseconds.  This is unacceptable since we have an 900ms overhead once we reach a concurrency level of 800 clients.
 
 ## Findings
-mwsocket_read is taking > 1 second to return sometimes on accept calls, I am looking into this.
+* mwsocket_read is taking > 1 second to return sometimes on accept calls, I am looking into this.
+* xe_net_defer_accept_socket is returning even when data was not found on the socket, this is because the function that checks for data on the socket is returning invalid results
 
 
 ## trace-cmd tutorial
