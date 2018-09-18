@@ -1,7 +1,14 @@
+# Magicwand-Commsbackbone Performance Debugging
+
+Currently the mwcomms system as a whole, when running apache on the protected vm over the INS has an overhead cost that can be summarized in the linear function y = 1.7x + 21 where x is the number of concurrent requests and y is the time in milliseconds.  This is unacceptable since we have an 900ms overhead once we reach a concurrency level of 800 clients.
+
+## Findings
 mwsocket_read is taking > 1 second to return sometimes on accept calls, I am looking into this.
 
 Since this is the second pass on performance I want to document how I am gathering performance metrics, and try to learn the trace-cmd frontend for the ftrace utility in Linux.
 
+
+## trace-cmd tutorial
 Our module is named mwcomms so a 
 ```
 $ sudo trace-cmd start \
