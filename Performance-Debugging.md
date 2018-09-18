@@ -5,6 +5,7 @@ Currently the mwcomms system as a whole, when running apache on the protected vm
 1. Ring buffer is getting saturated
 2. Code is blocking unnecessarily somewhere
 3. Requests are getting processed out of order resulting in thread starvation
+4. Rump Unikernel is being pushed to it's limits with so many threads (it only has one processor)
 
 ## Findings
 * mwsocket_read is taking > 1 second to return sometimes on accept calls, I am looking into this.
