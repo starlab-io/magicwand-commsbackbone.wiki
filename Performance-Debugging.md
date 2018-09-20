@@ -1,5 +1,5 @@
 
-Currently the mwcomms system as a whole, when running apache on the protected vm over the INS has an overhead cost that can be summarized in the linear function y = 1.7x + 21 where x is the number of concurrent requests and y is the time in milliseconds.  This is unacceptable since we have an 900ms overhead once we reach a concurrency level of 800 clients.
+When running apache on the protected vm over the INS the overhead cost can be summarized by the linear function y = 1.7x + 21 where x is the number of concurrent requests and y is the time in milliseconds.  This is what we are hoping to improve.
 
 ## Theories
 1. Ring buffer is getting saturated
