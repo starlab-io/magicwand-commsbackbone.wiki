@@ -48,6 +48,7 @@ Percentage of the requests served within a certain time (ms)
 xl sched-credit
 xl top
 xenperf
+xentrace
 ```
 
 ## trace-cmd tutorial
