@@ -10,6 +10,7 @@ Currently the mwcomms system as a whole, when running apache on the protected vm
 ## Findings
 * mwsocket_read is taking > 1 second to return sometimes on accept calls, I am looking into this.
 * xe_net_defer_accept_socket is returning even when data was not found on the socket, this is because the function that checks for data on the socket is returning invalid results
+* Defer accept is taking around 20ms to return in single concurrency conditions whereas accept takes between 1 and 13 ms with most requests taking a little over 1 ms to return.
 
 ### Apache Performance Without Defer Accept ( no ins )
 ```
