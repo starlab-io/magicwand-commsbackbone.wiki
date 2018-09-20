@@ -11,6 +11,37 @@ Currently the mwcomms system as a whole, when running apache on the protected vm
 * mwsocket_read is taking > 1 second to return sometimes on accept calls, I am looking into this.
 * xe_net_defer_accept_socket is returning even when data was not found on the socket, this is because the function that checks for data on the socket is returning invalid results
 
+### Apache Performance Without Defer Accept ( no ins )
+```
+ab -n 10000 -c 800 "http://10.30.30.66/"
+Percentage of the requests served within a certain time (ms)
+  50%     13
+  66%     13
+  75%     14
+  80%     15
+  90%     18
+  95%    438
+  98%   1705
+  99%   1742
+ 100%   3362 (longest request)
+
+```
+
+### Apache Performance with Defer Accept ( no ins )
+```
+With Defer Accept
+Percentage of the requests served within a certain time (ms)
+  50%     10
+  66%     10
+  75%     10
+  80%     11
+  90%     11
+  95%     16
+  98%    241
+  99%    878
+ 100%    908 (longest request)
+```
+
 ## Xen performance tools
 ```
 xl sched-credit
