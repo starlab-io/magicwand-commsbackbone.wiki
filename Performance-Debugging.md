@@ -2,7 +2,12 @@
 When running apache on the protected vm over the INS the overhead cost can be summarized by the linear function y = 1.7x + 21 where x is the number of concurrent requests and y is the time in milliseconds.  This is what we are hoping to improve.
 
 ## Theories
-1. Ring buffer is getting saturated
+1. Ring buffer is getting saturated  --> 
+* Stephano did work with PV calls and networking.  Changes may not be upstreamed yet, but it sounds like he was doing exactly what we're doing, but with DOM0 His lessons learned most likely will apply nicely to us
+* Poll calls 64 x a scond + 800 connections worth of connect, recv, send calls with each one triggering an interrupt via event channel could be causing the channel to be bogged down
+* Johnathan Kreekmore suggested Iperf to track the performance using different packet sizes, this will help us determine if issue is latency issue
+* What he did in his router work was to have the ring buffer only process calls in batches or send an interrupt every x number of calls
+* INCREASE message size to see if we can decrease the total number of messages, even if we can cut them in half, if the shmeme channel is the bottleneck, that should double performance right?
 2. Code is blocking unnecessarily somewhere
 3. Requests are getting processed out of order resulting in thread starvation
 4. Rump Unikernel is being pushed to it's limits with so many threads (it only has one processor)
