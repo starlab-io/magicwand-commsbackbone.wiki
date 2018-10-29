@@ -163,6 +163,18 @@
     $ sudo a2dismod mpm_event
     $ sudo a2enmod mpm_prefork
 
+### Setup PVM with magicwand-appinstrumentation
+put magicwand-appinsrumentation project https://github.com/twosixlabs/magicwand-appinstrumentation in the 
+~/ins-production directory
+
+cd into magicwand-appinstrumentation/images/suts/xray-apache
+    $ sudo ./build.sh
+
+Make sure the magicwand-commsbackbone is in the same directory where the magicwand-appinstrumentation directory lives
+
+cd into magicwand-appinstrumentation/images/suts/xray-apache-ins
+    $ sudo ./build.sh
+
 ### Build and start INS on Dom0
     # ensure any previous INS instance has been destroyed
     # and XenStore is initialized and old keys are cleared
