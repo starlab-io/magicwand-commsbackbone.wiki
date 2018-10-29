@@ -164,15 +164,18 @@
     $ sudo a2enmod mpm_prefork
 
 ### Setup PVM with magicwand-appinstrumentation
-    #put magicwand-appinsrumentation project https://github.com/twosixlabs/magicwand-appinstrumentation in the 
-~/ins-production directory
-
-    #cd into magicwand-appinstrumentation/images/suts/xray-apache
+    #put magicwand-appinsrumentation project: 
+    #https://github.com/twosixlabs/magicwand-appinstrumentation in the 
+    #~/ins-production directory
+    
+    # Build the xray-apache container, which is the base container
+    $ cd magicwand-appinstrumentation/images/suts/xray-apache
     $ sudo ./build.sh
 
-    #Make sure the magicwand-commsbackbone is in the same directory where the magicwand-appinstrumentation directory lives
+    #Make sure the magicwand-commsbackbone is in the same 
+    #directory where the magicwand-appinstrumentation directory lives
 
-    #cd into magicwand-appinstrumentation/images/suts/xray-apache-ins
+    $ cd magicwand-appinstrumentation/images/suts/xray-apache-ins
     $ sudo ./build.sh
 
 ### Build and start INS on Dom0
