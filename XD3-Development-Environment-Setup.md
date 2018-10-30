@@ -164,6 +164,10 @@
     $ sudo a2enmod mpm_prefork
 
 ### Setup PVM with magicwand-appinstrumentation
+
+    *** You will need at least 3 GB of memory, maybe more to build the xray containers***
+    *** If the containers fail to build at the LLVM step, you may need more ram ***
+
     clone the magicwand-appinsrumentation and magicwand projects: 
     https://github.com/twosixlabs/magicwand-appinstrumentation
     https://github.com/twosixlabs/magicwand
