@@ -183,6 +183,10 @@
     $ cd magicwand-appinstrumentation/images/suts/xray-apache-ins
     $ sudo ./build.sh
 
+    # build and load mwcomms driver on PVM
+    $ cd ~/ins-production/magicwand-commsbackbone/protvm/kernel/mwcomms
+    $ make clean ; make
+
 ### Build and start INS on Dom0
     # ensure any previous INS instance has been destroyed
     # and XenStore is initialized and old keys are cleared
