@@ -181,7 +181,7 @@
     directory where the magicwand-appinstrumentation and magicwand directories live
 
     $ cd magicwand-appinstrumentation/images/suts/xray-apache-ins
-    $ sudo ./build.sh
+    $ ./build.sh
 
     # build and load mwcomms driver on PVM
     $ cd ~/ins-production/magicwand-commsbackbone/protvm/kernel/mwcomms
