@@ -197,7 +197,6 @@
     $ ./run.sh
 
 ### Start Apache2 on PVM
-    $ sudo mkdir -p /var/log/output
     $ sudo apache2ctl start
 
 ### Test setup is working on Dom0
