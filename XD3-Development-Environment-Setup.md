@@ -3,6 +3,7 @@
 ### System configuration
     - BIOS in Legacy mode
     - enable VT-d
+    - WiFi off
 
 ### Install Ubuntu 16.04 desktop version
     - choose LVM disk layout
