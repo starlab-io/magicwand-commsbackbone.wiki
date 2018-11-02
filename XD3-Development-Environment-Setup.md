@@ -171,19 +171,17 @@
     *** You will need at least 3 GB of memory, maybe more to build the xray containers***
     *** If the containers fail to build at the LLVM step, you may need more ram ***
 
-    clone the magicwand-appinsrumentation and magicwand projects: 
-    $ git clone git@github.com:twosixlabs/magicwand-appinstrumentation.git
-    $ git clone git@github.com:twosixlabs/magicwand.git
-    into ~/ins-production
+    ### Install Docker
 
-    ### Install Docker   ***********************************************
     #uninstall old versions
     $ sudo apt-get remove docker docker-engine docker.io
     
     1. Update the apt package index:
+
         $ sudo apt-get update
 
     2. Install packages to allow apt to use a repository over HTTPS:
+
     $ sudo apt-get install \
         apt-transport-https \
         ca-certificates \
@@ -191,6 +189,7 @@
         software-properties-common
 
     3. Add Docker’s official GPG key:
+
     $ curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -
 
     Verify that you now have the key with the fingerprint 9DC8 5822 9FC7 DD38 854A E2D8 8D81 803C 0EBF CD88, by 
@@ -217,8 +216,11 @@
 
     $ sudo apt-get install docker
 
+    clone the magicwand-appinsrumentation and magicwand projects: 
+    $ git clone git@github.com:twosixlabs/magicwand-appinstrumentation.git
+    $ git clone git@github.com:twosixlabs/magicwand.git
+    into ~/ins-production
 
-*******************************************
     # Build the xray-apache container, which is the base container
     $ cd ~/ins-production/magicwand-appinstrumentation/images/suts/xray-apache
     $ sudo ./build.sh
