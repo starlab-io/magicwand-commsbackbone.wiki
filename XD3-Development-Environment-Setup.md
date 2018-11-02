@@ -201,6 +201,7 @@
 
 ### Test setup is working on Dom0
     # navigate to INS IP, should see default Apache2 webpage
+    # Dom0 should have /etc/hosts entry for xd3-pvm set to INS ip address
     $ firefox --new-tab $RUMP_IP
 
 ## Re-setup after a Dom0 reboot
