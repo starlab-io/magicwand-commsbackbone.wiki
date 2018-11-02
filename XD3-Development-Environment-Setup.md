@@ -136,6 +136,8 @@
     # 'dbgrebuildrump' attempts to cleanup previous builds
     $ dbgrebuildrump
 
+### FIXME - There are two options for running Apache on the PVM, either run it natively or in a Docker container, we need to fix these instructions so it's clear there are two choices and detail exactly how to setup both of them.
+
 ### Setup PVM
     $ ssh $PVM_USER@$PVM_IP
 
