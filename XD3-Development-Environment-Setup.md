@@ -214,7 +214,7 @@
 
     5. Install docker
 
-    $ sudo apt-get install docker
+    $ sudo apt-get install docker.io
 
     clone the magicwand-appinsrumentation and magicwand projects: 
     $ git clone git@github.com:twosixlabs/magicwand-appinstrumentation.git
