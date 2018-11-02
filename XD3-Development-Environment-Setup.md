@@ -172,8 +172,8 @@
     *** If the containers fail to build at the LLVM step, you may need more ram ***
 
     clone the magicwand-appinsrumentation and magicwand projects: 
-    https://github.com/twosixlabs/magicwand-appinstrumentation
-    https://github.com/twosixlabs/magicwand
+    $ git clone git@github.com/twosixlabs/magicwand-appinstrumentation
+    $ git clonegit@github.com/twosixlabs/magicwand
     into ~/ins-production
     
     # Build the xray-apache container, which is the base container
