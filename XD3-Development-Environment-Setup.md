@@ -245,6 +245,10 @@
 ### Start Apache2 on PVM
     $ sudo apache2ctl start
 
+### Start xray Apache container on PVM
+    $ cd magicwand-appinstrumentation/images/suts/xray-apache-ins
+    $ ./debug.sh
+
 ### Test setup is working on Dom0
     # navigate to INS IP, should see default Apache2 webpage
     # Dom0 should have /etc/hosts entry for xd3-pvm set to INS ip address
