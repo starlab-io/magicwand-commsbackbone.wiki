@@ -216,10 +216,13 @@
 
     $ sudo apt-get install docker.io
 
-    clone the magicwand-appinsrumentation and magicwand projects: 
+    #clone the magicwand-appinsrumentation and magicwand projects: 
     $ git clone git@github.com:twosixlabs/magicwand-appinstrumentation.git
     $ git clone git@github.com:twosixlabs/magicwand.git
     into ~/ins-production
+
+    #Checkout the ins_integration branch
+    $ git checkout ins_integration
 
     # Build the xray-apache container, which is the base container
     $ cd ~/ins-production/magicwand-appinstrumentation/images/suts/xray-apache
