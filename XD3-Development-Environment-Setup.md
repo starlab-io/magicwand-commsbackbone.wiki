@@ -163,15 +163,13 @@
     # build and load mwcomms driver on PVM
     $ cd ~/ins-production/magicwand-commsbackbone/protvm/kernel/mwcomms
     $ make clean ; make
-
-    # load driver
     $ ./load.sh
 
     # setup Apache2 modules
     $ sudo a2dismod mpm_event
     $ sudo a2enmod mpm_prefork
 
-### Additional PVM setup to run Apache in Docker container
+### (Optional) Setup PVM to run Xray-Apache in Docker container
     # Note: PVM should have at least 3GB of memory to build containers
 
     # remove old Docker packages if present
@@ -205,11 +203,6 @@
     $ cd ../xray-apache-ins
     $ ./build.sh
 
-
-    # build and load mwcomms driver on PVM
-    $ cd ~/ins-production/magicwand-commsbackbone/protvm/kernel/mwcomms
-    $ make clean ; make
-
 ### Build and start INS on Dom0
     # ensure any previous INS instance has been destroyed
     # and XenStore is initialized and old keys are cleared
@@ -220,7 +213,7 @@
 ### Start Apache2 on PVM
     $ sudo apache2ctl start
 
-### Start xray Apache container on PVM
+### (Optional) Start Xray-Apache container on PVM
     $ cd magicwand-appinstrumentation/images/suts/xray-apache-ins
     $ ./debug.sh
 
