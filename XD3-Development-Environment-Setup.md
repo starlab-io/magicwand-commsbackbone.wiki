@@ -171,16 +171,14 @@
     $ sudo a2dismod mpm_event
     $ sudo a2enmod mpm_prefork
 
-### Setup PVM with Apache running in Docker container
-
+### Additional PVM setup to run Apache in Docker container
     # Note: PVM should have at least 3GB of memory to build containers
-
-    $ sudo apt-get update
 
     # remove old Docker packages if present
     $ sudo apt-get remove docker docker-engine docker.io
 
     # install packages to allow apt to use a repository over HTTPS
+    # sudo apt-get update
     $ sudo apt-get install apt-transport-https ca-certificates curl software-properties-common
 
     # add Docker’s official GPG key
@@ -195,10 +193,9 @@
     $ sudo apt-get install docker.io
 
     # clone magicwand repos
-    $ mkdir ins-production ; cd ins-production
+    $ cd ins-production
     $ git clone git@github.com:twosixlabs/magicwand-appinstrumentation.git
     $ git clone git@github.com:twosixlabs/magicwand.git
-    $ git clone git@github.com:twosixlabs/magicwand-commsbackbone.git
     $ cd magicwand-appinstrumentation
     $ git checkout ins_integration
 
@@ -206,16 +203,7 @@
     $ cd images/suts/xray-apache
     $ sudo ./build.sh
     $ cd ../xray-apache-ins
-    $ ./build.sh   # THIS FAILED
-
-    #   In file included from tcp_ip_wrapper.c:43:0:
-    #   ../../../common/message_types.h:30:30: fatal error: common_config.h: No such file or directory
-    #   #   include "common_config.h"
-    #                              ^
-    #   compilation terminated.
-    #   make: *** [tcp_ip_wrapper.o] Error 1
-
-
+    $ ./build.sh
 
 
     # build and load mwcomms driver on PVM
