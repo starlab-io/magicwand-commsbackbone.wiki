@@ -155,7 +155,7 @@
     $ sudo vi /etc/apache2/envvars
     export LD_PRELOAD=/home/pvm/ins-production/magicwand-commsbackbone/protvm/user/wrapper/tcp_ip_wrapper.so
 
-    # disable ipv6 in apache2(add '0.0.0.0:' to each port listed)
+    # disable ipv6 in apache2 (add '0.0.0.0:' to each port listed)
     $ sudo vi /etc/apache2/ports.conf
     Listen 0.0.0.0:80
     Listen 0.0.0.0:443
