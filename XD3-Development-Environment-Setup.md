@@ -171,67 +171,43 @@
     $ sudo a2dismod mpm_event
     $ sudo a2enmod mpm_prefork
 
-### Setup PVM with magicwand-appinstrumentation
+### Setup PVM with Apache running in Docker container
 
-    *** You will need at least 3 GB of memory, maybe more to build the xray containers***
-    *** If the containers fail to build at the LLVM step, you may need more ram ***
+    # Note: PVM should have at least 3GB of memory to build containers
 
-    ### Install Docker
+    $ sudo apt-get update
 
-    #uninstall old versions
+    # remove old Docker packages if present
     $ sudo apt-get remove docker docker-engine docker.io
-    
-    1. Update the apt package index:
 
-        $ sudo apt-get update
+    # install packages to allow apt to use a repository over HTTPS
+    $ sudo apt-get install apt-transport-https ca-certificates curl software-properties-common
 
-    2. Install packages to allow apt to use a repository over HTTPS:
-
-    $ sudo apt-get install \
-        apt-transport-https \
-        ca-certificates \
-        curl \
-        software-properties-common
-
-    3. Add Docker’s official GPG key:
-
+    # add Docker’s official GPG key
     $ curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -
 
-    Verify that you now have the key with the fingerprint 9DC8 5822 9FC7 DD38 854A E2D8 8D81 803C 0EBF CD88, by 
-    searching for the last 8 characters of the fingerprint.
-
+    # verify key is present (fingerprint: 9DC8 5822 9FC7 DD38 854A E2D8 8D81 803C 0EBF CD88)
     $ sudo apt-key fingerprint 0EBFCD88
 
-    pub   4096R/0EBFCD88 2017-02-22
-          Key fingerprint = 9DC8 5822 9FC7 DD38 854A  E2D8 8D81 803C 0EBF CD88
-    uid                  Docker Release (CE deb) <docker@docker.com>
-    sub   4096R/F273FCD8 2017-02-22
-  
-
-    4. Use the following command to set up the stable repository. You always need the stable repository, even if 
-    you want to install builds from the edge or test repositories as well. To add the edge or test repository, 
-    add the word edge or test (or both) after the word stable in the commands below.
-
-    $ sudo add-apt-repository \
-       "deb [arch=amd64] https://download.docker.com/linux/ubuntu \
-       $(lsb_release -cs) \
-       stable"
-
-    5. Install docker
+    # setup "stable" repository (add "edge" or "test" if desired)
+    $ sudo add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable"
 
     $ sudo apt-get install docker.io
 
-    #clone the magicwand-appinsrumentation and magicwand projects: 
+    # clone magicwand repos
+    $ mkdir ins-production ; cd ins-production
     $ git clone git@github.com:twosixlabs/magicwand-appinstrumentation.git
     $ git clone git@github.com:twosixlabs/magicwand.git
-    into ~/ins-production
-
-    #Checkout the ins_integration branch
+    $ cd magicwand-appinstrumentation
     $ git checkout ins_integration
 
-    # Build the xray-apache container, which is the base container
-    $ cd ~/ins-production/magicwand-appinstrumentation/images/suts/xray-apache
+    # build the xray-apache container, which is the base container
+    $ cd images/suts/xray-apache
     $ sudo ./build.sh
+
+
+# here
+
 
     Make sure the magicwand-commsbackbone is in the same 
     directory where the magicwand-appinstrumentation and magicwand directories live
