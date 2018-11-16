@@ -92,6 +92,11 @@
         $ adduser pvm
         $ usermod -aG sudo pvm
 
+        # upgrade packages
+        $ apt-get update
+        $ apt-get upgrade
+        $ apt-get dist-upgrade
+
         # install additional software
         $ apt-get install make gcc  apache2 w3m
         $ apt-get install linux-headers-$(uname -r)
