@@ -198,22 +198,25 @@
     $ mkdir ins-production ; cd ins-production
     $ git clone git@github.com:twosixlabs/magicwand-appinstrumentation.git
     $ git clone git@github.com:twosixlabs/magicwand.git
+    $ git clone git@github.com:twosixlabs/magicwand-commsbackbone.git
     $ cd magicwand-appinstrumentation
     $ git checkout ins_integration
 
-    # build the xray-apache container, which is the base container
+    # build the xray-apache base container
     $ cd images/suts/xray-apache
     $ sudo ./build.sh
+    $ cd ../xray-apache-ins
+    $ ./build.sh   # THIS FAILED
+
+#   In file included from tcp_ip_wrapper.c:43:0:
+#   ../../../common/message_types.h:30:30: fatal error: common_config.h: No such file or directory
+#   #   include "common_config.h"
+#                              ^
+#   compilation terminated.
+#   make: *** [tcp_ip_wrapper.o] Error 1
 
 
-# here
 
-
-    Make sure the magicwand-commsbackbone is in the same 
-    directory where the magicwand-appinstrumentation and magicwand directories live
-
-    $ cd magicwand-appinstrumentation/images/suts/xray-apache-ins
-    $ ./build.sh
 
     # build and load mwcomms driver on PVM
     $ cd ~/ins-production/magicwand-commsbackbone/protvm/kernel/mwcomms
