@@ -214,7 +214,7 @@
     $ sudo apache2ctl start
 
 ### (Optional) Start Xray-Apache container on PVM
-    $ cd magicwand-appinstrumentation/images/suts/xray-apache-ins
+    $ cd /home/pvm/ins-production/magicwand-appinstrumentation/images/suts/xray-apache-ins
     $ ./debug.sh
 
 ### Test setup is working on Dom0
