@@ -214,8 +214,8 @@
     $ sudo apache2ctl start
 
 ### (Optional) Start Xray-Apache container on PVM
-    $ cd /home/pvm/ins-production/magicwand-appinstrumentation/images/suts/xray-apache-ins
-    $ ./debug.sh
+    $ cd ~/ins-production/magicwand-appinstrumentation/images/suts/xray-apache-ins
+    $ ./run.sh
 
 ### Test setup is working on Dom0
     # navigate to INS IP, should see default Apache2 webpage
