@@ -142,8 +142,6 @@
     # 'dbgrebuildrump' attempts to cleanup previous builds
     $ dbgrebuildrump
 
-### FIXME - There are two options for running Apache on the PVM, either run it natively or in a Docker container, we need to fix these instructions so it's clear there are two choices and detail exactly how to setup both of them.
-
 ### Setup PVM
     $ ssh $PVM_USER@$PVM_IP
 
@@ -170,6 +168,7 @@
     $ sudo a2enmod mpm_prefork
 
 ### (Optional) Setup PVM to run Xray-Apache in Docker container
+    # Note: This Docker container will ONLY run in the TwoSix DMZ
     # Note: PVM should have at least 3GB of memory to build containers
 
     # remove old Docker packages if present
@@ -214,6 +213,7 @@
     $ sudo apache2ctl start
 
 ### (Optional) Start Xray-Apache container on PVM
+    # Note: ONLY start Apache2 on the PVM or in the Docker container, NOT BOTH
     $ cd ~/ins-production/magicwand-appinstrumentation/images/suts/xray-apache-ins
     $ ./run.sh
 
