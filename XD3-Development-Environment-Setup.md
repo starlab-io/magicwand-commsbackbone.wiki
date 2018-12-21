@@ -222,6 +222,9 @@
     # Dom0 should have /etc/hosts entry for xd3-pvm set to INS ip address
     $ firefox --new-tab $RUMP_IP
 
+    # apache benchmark 'ab' is another good tool to use
+    $ ab -n 100 -c 1 http://<RUMP_IP>:80/
+
 ## Re-setup after a Dom0 reboot
 
 ### Dom0
