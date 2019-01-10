@@ -12,10 +12,16 @@ Basic mwcomms/ins timing is pointing to a bottle neck in the request/response ri
 * **State:** In Progress
 * **Priority:** High
 * **Completion:** Performance is on par with vanilla apache stack
-* [Tasks/Schedule/Status]https://github.com/twosixlabs/magicwand-commsbackbone/milestone/16
+* [Tasks/Schedule/Status](https://github.com/twosixlabs/magicwand-commsbackbone/milestone/16)
 
 ***
 
+### Mitigation - NPF
+Get basic NPF filtering working on the INS along with one mitigation.
+* **State:** In Progress
+* **Priority:** High
+* **Completion:** One or two NPF mitigations proven to work
+* [Tasks/Schedule/Status](https://github.com/twosixlabs/magicwand-commsbackbone/milestone/15)
 
 ***
 
@@ -25,6 +31,15 @@ This milestone will be used to track non-blocking fixes we plan to work on.
 * **Priority:** Low
 * **Completion:** Completion criteria and status tracked in individual issue
 * [Tasks/Schedule/Status](https://github.com/twosixlabs/magicwand-commsbackbone/milestone/11)
+
+***
+
+### Enhancements
+This Milestone is for lower priority enhancements, these will be worked if time permits.
+* **State:** In Progress
+* **Priority:** Low
+* **Completion:** New features added to mwcomms/ins stack
+* [Tasks/Schedule/Status](https://github.com/twosixlabs/magicwand-commsbackbone/milestone/17)
 
 ***
 
