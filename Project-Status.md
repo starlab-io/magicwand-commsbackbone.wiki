@@ -28,7 +28,7 @@ Get basic NPF filtering working on the INS along with one mitigation.
 ### Milestone: Bugs of the week
 This milestone will be used to track non-blocking fixes we plan to work on.
 * **State:** In Progress
-* **Priority:** Low
+* **Priority:** High (triage)
 * **Completion:** Completion criteria and status tracked in individual issue
 * [Tasks/Schedule/Status](https://github.com/twosixlabs/magicwand-commsbackbone/milestone/11)
 
