@@ -40,7 +40,9 @@ $ cp $MWROOT/test/test_artifacts/gdbinit_mwcomms /tmp/mwpvm/protvm/kernel/mwcomm
 $ $MWROOT/test/test_artifacts/start_vm
 ```
 This starts the pvm in a paused state and waits for gdb to connect on port 2222
+
 ---
+
 **On Dom 0** cd into the mwcomms directory in /tmp, run gdb and source the .gdbinit file if it was not automatically sourced by gdb
 ```
 $ cd /tmp/mwpvm/protvm/kernel/mwcomms
