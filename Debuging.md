@@ -6,7 +6,7 @@
 ```
 $ $MWROOT/util/mw_copy_to_pvm
 ```
-
+---
 On the PVM side in the mwcomms directory, make sure the following lines are not commented out
 ```
 ccflags-y += -DMYTRAP
@@ -15,7 +15,9 @@ ccflags-y += -DMYDEBUG
 MYTRAP enables the DEBUG_EMIT_BREAKPOINT() macro
 MYDEBUG enables the MWSOCKET_DEBUG_OPTIMIZE_OFF directive that turns off compiler optimizations on a per function basis, which is needed to step through your code.  This macro will need to be defined for any new functions that you may have added that you would like to step through using gdb
 
-**On the PVM** Build the mwcomms driver:
+
+---
+On the PVM Build the mwcomms driver:
 ```
 $ cd $MWROOT/protvm/kernel/mwcomms
 $ make clean all
