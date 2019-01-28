@@ -2,7 +2,7 @@
 
 ***Very Important to have PVM set to ONE cpu in the xen config file or else GDB will not work properly.***
 
-Create pvm and copy relevant source files using the mw_copy_to_pvm script
+Create pvm and copy relevant source files using the **mw_copy_to_pvm** script
 ```
 $ $MWROOT/util/mw_copy_to_pvm
 ```
@@ -11,21 +11,21 @@ On the PVM side in the mwcomms directory, make sure the following lines are not 
 ccflags-y += -DMYTRAP
 ccflags-y += -DMYDEBUG
 ```
-MYTRAP enables the DEBUG_EMIT_BREAKPOINT() macro
-MYDEBUG enables the MWSOCKET_DEBUG_OPTIMIZE_OFF directive that turns off compiler optimizations on a per function basis, which is needed to step through your code.  This macro will need to be defined for any new functions that you may have added that you would like to step through using gdb
+**MYTRAP** enables the **DEBUG_EMIT_BREAKPOINT()** macro
+**MYDEBUG** enables the **MWSOCKET_DEBUG_OPTIMIZE_OFF** directive that turns off compiler optimizations on a per function basis, which is needed to step through your code.  This macro will need to be defined for any new functions that you may have added that you would like to step through using gdb
 
 Build the mwcomms driver on the PVM side:
 ```
 $ cd $MWROOT/protvm/kernel/mwcomms
 $ make clean all
 ```
-Copy the binary and source files from the pvm using the mw_copy_from_pvm script.
+Copy the binary and source files from the pvm using the **mw_copy_from_pvm** script.
 This will copy over all relevant driver files from the pvm and the binary and source
 files needed to step through your code using gdb and gdbsx
 ```
 $ $MWROOT/util/mw_copy_from_pvm
 ```
-On Dom0 copy the gdbinit file into the mwcomms directory in the tmp folder and rename it .gdbinit
+On Dom0 copy the **gdbinit_mwcomms** file into the mwcomms directory in the tmp folder and rename it .gdbinit
 ```
 $ cp $MWROOT/test/test_artifacts/gdbinit_mwcomms /tmp/mwpvm/protvm/kernel/mwcomms/.gdbinit
 ```
