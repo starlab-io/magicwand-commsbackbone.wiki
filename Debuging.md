@@ -17,10 +17,17 @@ Build the mwcomms driver on the PVM side:
 $ cd $MWROOT/protvm/kernel/mwcomms
 $ make clean all
 
-On Dom0 copy the gdbinit file into the mwcomms directory in the tmp folder.
+Copy the binary and source files from the pvm using the mw_copy_from_pvm script.
+This will copy over all relevant driver files from the pvm and the binary and source
+files needed to step through your code using gdb and gdbsx
+$ $MWROOT/util/mw_copy_from_pvm
+
+On Dom0 copy the gdbinit file into the mwcomms directory in the tmp folder and rename it .gdbinit
+$ cp $MWROOT/test/test_artifacts/gdbinit_mwcomms /tmp/mwpvm/protvm/kernel/mwcomms/.gdbinit
 
 On Dom0 run start script as sudo
 $ $MWROOT/test/test_artifacts/start_vm
+This starts the pvm in a paused state and waits for gdb to connect on port 2222
 
 Add gdbinit file to newly created directory
 $ cp $MWROOT/test/test_artifacts/gdbinit_mwcomms /tmp/mwpvm/protvm/kernel/mwcomms
