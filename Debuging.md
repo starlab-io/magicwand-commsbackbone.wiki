@@ -47,5 +47,16 @@ $ cd /tmp/mwpvm/protvm/kernel/mwcomms
 $ gdb -tui -ex 'target remote localhost:2222'
 (gdb) source .gdbinit 
 ```
+On the PVM load the driver, and when the breakpoint is hit, run the following command
+(gdb) addsym $rax
+(gdb) continue
 
-addsym $rax
+---
+
+You'll see the load script output the following:
+section .text.... 0xffffffffc018c000
+section .bss.... 0xffffffffc019ff00
+if you want to view global values while debugging, you will need to pause the pvm via xl pause and run the addsym command as such:
+```
+(gdb) addsym 0xffffffffc018c000 0xffffffffc019ff00
+```
