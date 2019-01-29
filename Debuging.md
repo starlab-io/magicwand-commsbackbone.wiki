@@ -34,6 +34,11 @@ $ $MWROOT/util/mw_copy_from_pvm
 ```
 $ cp $MWROOT/test/test_artifacts/gdbinit_mwcomms /tmp/mwpvm/protvm/kernel/mwcomms/.gdbinit
 ```
+make sure the line:
+```
+set substitute-path /home/alex/ins-production/magicwand-commsbackbone/protvm /tmp/mwpvm/protvm is set correctly
+```
+
 ---
 **On Dom0** run start script as sudo
 ```
