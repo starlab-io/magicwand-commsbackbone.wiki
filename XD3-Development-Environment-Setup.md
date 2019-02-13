@@ -21,7 +21,7 @@
     $ sudo apt-get install openssh-server gcc git zlib1g-dev
 
 ### Install Xen
-    $ sudo apt-get install xen-hypervisor-4.6-amd64 xen-tools libxen-dev
+    $ sudo apt-get install xen-hypervisor-4.6-amd64 xen-tools libxen-dev bison flex
 
     # reboot system off Xen kernel (this kernel will be the default in grub)
     $ sudo shutdown -r now
