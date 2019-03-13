@@ -14,7 +14,7 @@ Percentage of requests served within a certain time:
 Command used:
 ab -n 10000 -c 1 "http://<IP_ADDRESS>/"
 ```
-
+Percentage of the requests served within a certain time (ms)
 | Percentage | Time (ms) <br> INS | Time (ms) <br> non INS |
 | ---------- | ------------------ | -----------------------|
 | 50%        | 2                 | 1                      |
