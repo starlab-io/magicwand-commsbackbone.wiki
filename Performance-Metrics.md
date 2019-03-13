@@ -10,6 +10,11 @@ Most recent measurement of the INS performance after increasing the size of the 
 
 Percentage of requests served within a certain time:
 
+```
+Command used:
+ab -n 10000 -c 1 "http://<IP_ADDRESS>/"
+```
+
 | Percentage | Time (ms) <br> INS | Time (ms) <br> non INS |
 | ---------- | ------------------ | -----------------------|
 | 50%        | 2                 | 1                      |
