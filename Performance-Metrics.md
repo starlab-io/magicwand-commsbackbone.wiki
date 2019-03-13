@@ -1,8 +1,29 @@
+#Current performance metrics
+
+## Concurrent Performance
+
 Most recent measurement of the INS performance after increasing the size of the ring buffer, commit: 1e402ec6935d54a2fa81436fce6618b8c7357eac
 
 [[images/performance_metrics/raw_vs_rump_3_13_2019.png]]<BR>
 
+## Non Concurrent Performance
 
+Percentage of requests served within a certain time:
+
+| Percentage | Time (ms) <br> INS | Time (ms) <br> non INS |
+| ---------- | ------------------ | -----------------------|
+| 50%        | 2                 | 1                      |
+| 66%        | 2                 | 1                      |
+| 75%        | 2                 | 1                      |
+| 80%        | 2                 | 1                      |
+| 90%        | 2                 | 1                      |
+| 95%        | 2                 | 1                      |
+| 98%        | 3                 | 1                      |
+| 99%        | 5                 | 1                      |
+| 100%       | 13                | 3                      |
+
+
+---
 
 This graph shows how apache running within a xen pv guest inside a docker container performs with
 and without the INS.  Based on the slope of the linear model equation, the INS adds about
@@ -50,7 +71,7 @@ Percentage of requests served within a certain time:
 | 99%        | 61                 | 2                      |
 | 100%       | 1061               | 3                      |
 
-
+---
 
 
 ## Apache Bench Results
