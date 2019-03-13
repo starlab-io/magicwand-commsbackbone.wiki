@@ -1,3 +1,9 @@
+Most recent measurement of the INS performance after increasing the size of the ring buffer, commit: 1e402ec6935d54a2fa81436fce6618b8c7357eac
+
+[[images/performance_metrics/raw_vs_rump_3_13_2019.png]]<BR>
+
+
+
 This graph shows how apache running within a xen pv guest inside a docker container performs with
 and without the INS.  Based on the slope of the linear model equation, the INS adds about
 1.6ms of overhead per level of concurrency.  The measured overhead at concurrency level 1 is 21ms.
